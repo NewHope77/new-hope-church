@@ -207,6 +207,9 @@ main{overflow-x:clip}
 .footer__links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px}
 .footer__links a{text-decoration:none;color:var(--mute)}
 .footer__links a:hover{color:var(--ink)}
+.footer__legal{margin:0;max-width:760px;color:var(--faint);font-size:13px;line-height:1.6}
+.footer__legal a{color:var(--mute)}
+.footer__legal a:hover{color:var(--ink)}
 .footer__copy{color:var(--faint);font-size:14px;margin:0}
 
 

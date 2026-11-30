@@ -32,6 +32,7 @@
       thanksTitle: 'Дякуємо за вашу пожертву!', thanksText: 'Квитанцію Stripe надішле на ваш e-mail. Нехай Бог благословить вас.',
       otherTitle: 'Інші способи', otherLead: 'Пожертву можна зробити також банківським переказом або через BLIK на номер телефону.',
       recipient: 'Отримувач', account: 'Рахунок (Польща)', iban: 'IBAN (з-за кордону)', blik: 'BLIK на номер',
+      termsPre: 'Підтримуючи, ви погоджуєтесь із', termsLink: 'правилами пожертв і політикою приватності', termsShort: 'Правила пожертв і приватність',
       copy: 'Копіювати', copied: 'Скопійовано', toLight: 'Світла тема', toDark: 'Темна тема',
     },
     pl: {
@@ -50,6 +51,7 @@
       thanksTitle: 'Dziękujemy za darowiznę!', thanksText: 'Potwierdzenie Stripe wyśle na Twój e-mail. Niech Bóg Ci błogosławi.',
       otherTitle: 'Inne sposoby', otherLead: 'Darowiznę można przekazać także przelewem bankowym lub BLIKIEM na numer telefonu.',
       recipient: 'Odbiorca', account: 'Numer konta (Polska)', iban: 'IBAN (z zagranicy)', blik: 'BLIK na numer',
+      termsPre: 'Przekazując darowiznę, akceptujesz', termsLink: 'zasady darowizn i politykę prywatności', termsShort: 'Zasady darowizn i prywatność',
       copy: 'Kopiuj', copied: 'Skopiowano', toLight: 'Jasny motyw', toDark: 'Ciemny motyw',
     },
     en: {
@@ -68,6 +70,7 @@
       thanksTitle: 'Thank you for your gift!', thanksText: 'Stripe will email you a receipt. God bless you.',
       otherTitle: 'Other ways to give', otherLead: 'You can also give by bank transfer or by BLIK to a phone number.',
       recipient: 'Recipient', account: 'Account number (Poland)', iban: 'IBAN (from abroad)', blik: 'BLIK to number',
+      termsPre: 'By giving you accept the', termsLink: 'giving terms and privacy policy', termsShort: 'Giving terms and privacy',
       copy: 'Copy', copied: 'Copied', toLight: 'Light theme', toDark: 'Dark theme',
     },
   };
