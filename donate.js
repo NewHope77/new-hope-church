@@ -85,7 +85,9 @@
   const submit = $('.dn-submit');
   const msg = $('#msg');
 
-  let lang = 'uk', freq = 'once', currency = 'pln';
+  let lang = 'en', freq = 'once', currency = SYMBOL[select.value] ? select.value : 'eur';
+  sym.textContent = SYMBOL[currency];
+  [input.min, input.max] = LIMITS[currency];
   const t = k => T[lang][k] ?? T.uk[k];
 
   // logo
@@ -181,7 +183,7 @@
 
   // language
   function applyLang(next) {
-    lang = T[next] ? next : 'uk';
+    lang = T[next] ? next : 'en';
     root.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split(';').forEach(pair => {
@@ -189,7 +191,7 @@
     }));
     document.title = t('pageTitle');
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    try { localStorage.setItem('nh-lang', lang); } catch (e) {}
+    try { localStorage.setItem('nh-lang2', lang); } catch (e) {}
     renderAmounts(); updateSubmit(); updateTheme();
   }
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
@@ -211,11 +213,11 @@
   themeBtn.addEventListener('click', () => {
     const light = root.dataset.theme !== 'light';
     if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
-    try { localStorage.setItem('nh-theme', light ? 'light' : 'dark'); } catch (e) {}
+    try { localStorage.setItem('nh-theme2', light ? 'light' : 'dark'); } catch (e) {}
     updateTheme();
   });
 
   let start = params.get('lang');
-  if (!start) { try { start = localStorage.getItem('nh-lang'); } catch (e) {} }
-  applyLang(start || 'uk');
+  if (!start) { try { start = localStorage.getItem('nh-lang2'); } catch (e) {} }
+  applyLang(start || 'en');
 })();

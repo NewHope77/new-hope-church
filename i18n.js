@@ -50,13 +50,13 @@ window.I18N = (() => {
       'worship.h': 'Worship', 'worship.p': 'Zespół uwielbienia, który prowadzi kościół w uwielbieniu. Śpiewasz albo grasz? Dołącz.',
       'family.h': 'Wieczory rodzinne', 'family.p': 'Ciepłe spotkania dla małżeństw i rodzin: rozmowy, modlitwa, wsparcie.',
       'week.title': 'W ciągu tygodnia', 'week.sun': 'Niedziela', 'week.sunE': 'Nabożeństwo niedzielne', 'week.wed': 'Środa', 'week.wedE': 'Modlitwa', 'week.fri': 'Piątek', 'week.friE': 'Grupy domowe',
-      'give.kicker': '07 — Darowizna', 'give.h2': 'Wesprzyj <em>kościół</em>',
+      'give.kicker': '06 — Darowizna', 'give.h2': 'Wesprzyj <em>kościół</em>',
       'give.p': 'Jeśli chcesz wesprzeć służbę New Hope, darowiznę możesz przekazać przelewem bankowym lub przez BLIK. Dziękujemy za każdą wpłatę — pomaga kościołowi służyć ludziom w Bielsku-Białej i nie tylko.',
       'give.verse': '«Radosnego dawcę miłuje Bóg»<small>2 Koryntian 9:7</small>',
       'give.recipient': 'Odbiorca', 'give.account': 'Numer konta (Polska)', 'give.iban': 'IBAN (z zagranicy)', 'give.swift': 'SWIFT / BIC',
       'give.blik': 'BLIK na numer telefonu', 'give.title': 'Tytuł przelewu', 'give.copy': 'Kopiuj', 'give.copyBtn': 'Kopiuj', 'give.copied': 'Skopiowano',
       'give.note': 'Przelew z zagranicy — przez IBAN i SWIFT. BLIK — z polskiej aplikacji bankowej.',
-      'partners.kicker': '05 — Partnerstwo', 'partners.h2': 'Razem <em>modlimy się za Europę</em>',
+      'partners.kicker': '04 — Partnerstwo', 'partners.h2': 'Razem <em>modlimy się za Europę</em>',
       'partners.lead': 'Kościół New Hope współpracuje z międzynarodowymi inicjatywami chrześcijańskimi, które jednoczą Ukrainę i Europę w modlitwie.',
       'partners.ndop.tag': 'Ruch modlitewny · Europa',
       'partners.ndop.text': 'Ruch na rzecz ustanowienia Narodowego Dnia Modlitwy w każdym kraju Europy — jedność przez wspólną modlitwę za nasze narody, wolność, pokój i dobrą przyszłość.',
@@ -68,10 +68,10 @@ window.I18N = (() => {
       'cafe.kicker': '04 — Kawiarnia', 'cafe.h2': 'Kawa po <em>nabożeństwie</em>', 'cafe.title': 'Kawiarnia',
       'cafe.p': 'Po niedzielnym nabożeństwie nie spieszymy się do domu. W kościelnej kawiarni można napić się kawy, posiedzieć, porozmawiać i poznać nowych ludzi. To właśnie tu nowi najszybciej stają się swoi.',
       'cafe.note': 'W każdą niedzielę po nabożeństwie · ul. Michała Grażyńskiego 20',
-      'life.kicker': '06 — Życie kościoła', 'life.h2': 'Chwile, <em>które cenimy</em>', 'life.btn': 'Więcej na Instagramie ↗',
+      'life.kicker': '05 — Życie kościoła', 'life.h2': 'Chwile, <em>które cenimy</em>', 'life.btn': 'Więcej na Instagramie ↗',
       'tg.kicker': 'Społeczność na Telegramie', 'tg.title': 'Dołącz do <em>naszej grupy</em>',
       'tg.sub': 'Aktualności, ogłoszenia i plan spotkań — wszystko w jednym miejscu. Już ponad 150 osób.', 'tg.btn': 'Dołącz ↗',
-      'visit.kicker': '08 — Jak do nas trafić', 'visit.h2': 'Niedziela. 10:00.<br><em>Przyjdź taki, jaki jesteś.</em>',
+      'visit.kicker': '07 — Jak do nas trafić', 'visit.h2': 'Niedziela. 10:00.<br><em>Przyjdź taki, jaki jesteś.</em>',
       'visit.addr': 'Adres', 'visit.phone': 'Telefon',
       'visit.route': 'Wyznacz trasę ↗', 'visit.call': 'Zadzwoń',
       'visit.map': 'Mapa: New Hope Church, ul. Michała Grażyńskiego 20',
@@ -117,13 +117,13 @@ window.I18N = (() => {
       'worship.h': 'Worship', 'worship.p': 'The worship team that leads the church in worship. Do you sing or play? Join us.',
       'family.h': 'Family evenings', 'family.p': 'Warm gatherings for couples and families: fellowship, prayer and support.',
       'week.title': 'During the week', 'week.sun': 'Sunday', 'week.sunE': 'Sunday service', 'week.wed': 'Wednesday', 'week.wedE': 'Prayer meeting', 'week.fri': 'Friday', 'week.friE': 'Home groups',
-      'give.kicker': '07 — Give', 'give.h2': 'Support <em>the church</em>',
+      'give.kicker': '06 — Give', 'give.h2': 'Support <em>the church</em>',
       'give.p': 'If you would like to support the ministry of New Hope, you can give by bank transfer or BLIK. Thank you for every gift — it helps the church serve people in Bielsko-Biała and beyond.',
       'give.verse': '«God loves a cheerful giver»<small>2 Corinthians 9:7</small>',
       'give.recipient': 'Recipient', 'give.account': 'Account number (Poland)', 'give.iban': 'IBAN (from abroad)', 'give.swift': 'SWIFT / BIC',
       'give.blik': 'BLIK to phone number', 'give.title': 'Payment reference', 'give.copy': 'Copy', 'give.copyBtn': 'Copy', 'give.copied': 'Copied',
       'give.note': 'Transfers from abroad — use IBAN and SWIFT. BLIK works from Polish banking apps.',
-      'partners.kicker': '05 — Partnership', 'partners.h2': 'Praying <em>together for Europe</em>',
+      'partners.kicker': '04 — Partnership', 'partners.h2': 'Praying <em>together for Europe</em>',
       'partners.lead': 'New Hope Church works together with international Christian initiatives that unite Ukraine and Europe in prayer.',
       'partners.ndop.tag': 'Prayer movement · Europe',
       'partners.ndop.text': 'A movement for a National Day of Prayer in every European country — unity through common prayer for our nations, freedom, peace and a good future.',
@@ -135,10 +135,10 @@ window.I18N = (() => {
       'cafe.kicker': '04 — Café', 'cafe.h2': 'Coffee after <em>the service</em>', 'cafe.title': 'Café',
       'cafe.p': 'After the Sunday service we’re in no hurry to go home. In the church café you can grab a coffee, sit down, chat and get to know people. This is where newcomers feel at home the fastest.',
       'cafe.note': 'Every Sunday after the service · ul. Michała Grażyńskiego 20',
-      'life.kicker': '06 — Church life', 'life.h2': 'Moments <em>we treasure</em>', 'life.btn': 'More on Instagram ↗',
+      'life.kicker': '05 — Church life', 'life.h2': 'Moments <em>we treasure</em>', 'life.btn': 'More on Instagram ↗',
       'tg.kicker': 'Community on Telegram', 'tg.title': 'Join <em>our group</em>',
       'tg.sub': 'News, announcements and meeting times — all in one place. Over 150 members already.', 'tg.btn': 'Join ↗',
-      'visit.kicker': '08 — Find us', 'visit.h2': 'Sunday. 10:00.<br><em>Come as you are.</em>',
+      'visit.kicker': '07 — Find us', 'visit.h2': 'Sunday. 10:00.<br><em>Come as you are.</em>',
       'visit.addr': 'Address', 'visit.phone': 'Phone',
       'visit.route': 'Get directions ↗', 'visit.call': 'Call us',
       'visit.map': 'Map: New Hope Church, ul. Michała Grażyńskiego 20',
@@ -169,7 +169,7 @@ window.I18N = (() => {
   const LANGS = ['uk', 'pl', 'en'];
   const orig = {};      // Ukrainian markup captured from the page
   const origAttr = {};  // key -> original attribute value
-  let lang = 'uk';
+  let lang = 'en';
 
   // capture originals once, before anything is translated
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -187,7 +187,7 @@ window.I18N = (() => {
 
   const listeners = [];
   const apply = next => {
-    lang = LANGS.includes(next) ? next : 'uk';
+    lang = LANGS.includes(next) ? next : 'en';
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-attr]').forEach(el => {
@@ -199,7 +199,7 @@ window.I18N = (() => {
     document.title = t('meta.title');
     document.querySelector('meta[name="description"]').setAttribute('content', t('meta.desc'));
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    try { localStorage.setItem('nh-lang', lang); } catch (e) {}
+    try { localStorage.setItem('nh-lang2', lang); } catch (e) {}
     listeners.forEach(fn => fn(lang));
   };
 

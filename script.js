@@ -171,7 +171,7 @@
     history.replaceState(null, '', url);
   }));
 
-  // theme: dark by default, light on request, remembered
+  // theme: light by default, dark on request, remembered
   const root = document.documentElement;
   const themeBtn = document.querySelector('.theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -186,13 +186,13 @@
   themeBtn.addEventListener('click', () => {
     const light = root.dataset.theme !== 'light';
     if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
-    try { localStorage.setItem('nh-theme', light ? 'light' : 'dark'); } catch (e) {}
+    try { localStorage.setItem('nh-theme2', light ? 'light' : 'dark'); } catch (e) {}
     updateThemeLabel();
   });
 
   let startLang = new URLSearchParams(location.search).get('lang');
-  if (!startLang) { try { startLang = localStorage.getItem('nh-lang'); } catch (e) {} }
-  I18N.apply(startLang || 'uk');
+  if (!startLang) { try { startLang = localStorage.getItem('nh-lang2'); } catch (e) {} }
+  I18N.apply(startLang || 'en');
 
 
   // give: copy bank details to clipboard

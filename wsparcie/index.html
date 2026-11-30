@@ -1,22 +1,23 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Підтримати церкву — New Hope Church Bielsko-Biała</title>
 <meta name="description" content="Пожертва для церкви New Hope у Бельсько-Бялій: разово або щомісяця, карткою, Apple Pay, Google Pay чи BLIK. Також переказ на рахунок.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Підтримати церкву New Hope">
 <meta property="og:image" content="../img/service.jpg">
 <script>
-  try { if (localStorage.getItem('nh-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  // light theme by default; dark only if the visitor chose it (before first paint)
+  try { if (localStorage.getItem('nh-theme2') === 'dark') delete document.documentElement.dataset.theme; } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=16">
-<link rel="stylesheet" href="../donate.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=17">
+<link rel="stylesheet" href="../donate.css?v=4">
 </head>
 <body class="dn">
 
@@ -65,11 +66,11 @@
       <div class="dn-amounts" role="radiogroup" aria-labelledby="amount-hint"></div>
 
       <label class="dn-custom" for="amount">
-        <span class="dn-custom__sym" aria-hidden="true">zł</span>
-        <input id="amount" name="amount" type="number" inputmode="decimal" min="5" max="25000" step="1" value="50" aria-describedby="amount-hint">
+        <span class="dn-custom__sym" aria-hidden="true">€</span>
+        <input id="amount" name="amount" type="number" inputmode="decimal" min="2" max="6000" step="1" value="10" aria-describedby="amount-hint">
         <select id="currency" name="currency" aria-label="Валюта" data-i18n-attr="aria-label:currency">
+          <option value="eur" selected>EUR</option>
           <option value="pln">PLN</option>
-          <option value="eur">EUR</option>
         </select>
       </label>
 
@@ -114,6 +115,6 @@
 </svg>
 </template>
 
-<script src="../donate.js?v=3"></script>
+<script src="../donate.js?v=4"></script>
 </body>
 </html>
