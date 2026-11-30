@@ -3,7 +3,7 @@
 (() => {
   // Filled in once Stripe is connected. Empty = online payment not live yet.
   const CONFIG = {
-    api: '',     // e.g. https://newhope-donate.<account>.workers.dev
+    api: 'https://newhope-donate.pashastelmah1234.workers.dev',
     portal: '',  // Stripe customer portal login link (billing.stripe.com/p/login/...)
   };
   // local testing only: ?api=http://localhost:8790
