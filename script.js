@@ -155,6 +155,10 @@
       if (count) count.textContent = I18N.photos(n, lang) + ' ↗';
       b.setAttribute('aria-label', `${I18N.t('lb.open')}: ${I18N.t(b.dataset.title)}`);
     });
+    document.querySelectorAll('[data-href-en]').forEach(a => {
+      if (!a.dataset.hrefUk) a.dataset.hrefUk = a.getAttribute('href');
+      a.setAttribute('href', lang === 'uk' ? a.dataset.hrefUk : a.dataset.hrefEn);
+    });
     const src = mapFrame.getAttribute('src').replace(/hl=[a-z]+/, 'hl=' + lang);
     if (src !== mapFrame.getAttribute('src')) mapFrame.setAttribute('src', src);
     if (!lb.hidden) { lbTitle.textContent = I18N.t(titleKey); show(idx); }
