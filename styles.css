@@ -319,7 +319,7 @@ main{overflow-x:clip}
   .nav__brand{position:relative;z-index:2}
 }
 @media (max-width:960px){
-  .hero{grid-template-columns:1fr;padding-top:120px}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:120px}
   .countdown{grid-column:1;grid-row:auto;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}
   .countdown__grid div{flex-direction:row;gap:6px!important}
   .hero__badge{position:absolute;top:96px;right:var(--pad);width:110px;margin:0;opacity:.9}
@@ -337,6 +337,8 @@ main{overflow-x:clip}
   .about__photo{max-width:320px;width:70%;justify-self:center;order:0}
 }
 @media (max-width:520px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .countdown__grid{flex-wrap:wrap;row-gap:8px}
   .partner__emblem{min-height:150px;padding:22px}
   .partner__emblem--ndop svg{width:58px;height:58px}
   .partner__body{padding:22px}
@@ -366,6 +368,10 @@ main{overflow-x:clip}
   .lightbox__nav{display:none}
   .lightbox__stage{padding:0 12px}
   .masonry img{margin-bottom:12px;border-radius:14px}
+}
+@media (max-width:359px){
+  .countdown__grid{gap:12px}
+  .countdown__grid b{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}

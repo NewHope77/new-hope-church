@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Підтримати церкву — New Hope Church Bielsko-Biała</title>
+<meta name="description" content="Пожертва для церкви New Hope у Бельсько-Бялій: разово або щомісяця, карткою, Apple Pay, Google Pay чи BLIK. Також переказ на рахунок.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Підтримати церкву New Hope">
+<meta property="og:image" content="../img/service.jpg">
+<script>
+  try { if (localStorage.getItem('nh-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=15">
+<link rel="stylesheet" href="../donate.css?v=2">
+</head>
+<body class="dn">
+
+<header class="dn-head">
+  <a href="../" class="dn-brand" data-i18n-attr="aria-label:back" aria-label="На головну">
+    <span class="dn-brand__logo" data-logo></span>
+    <span class="dn-brand__text"><b>New Hope</b><small data-i18n="backShort">← На головну</small></span>
+  </a>
+  <div class="dn-tools">
+    <div class="lang" role="group" aria-label="Мова · Język · Language">
+      <button type="button" data-lang="uk" aria-pressed="true" title="Українська">UA</button>
+      <button type="button" data-lang="pl" aria-pressed="false" title="Polski">PL</button>
+      <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+    <button class="theme-toggle" type="button" aria-label="Світла тема" title="Світла тема">
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="dn-main">
+  <div class="dn-thanks" id="thanks" role="status" hidden>
+    <b data-i18n="thanksTitle">Дякуємо за вашу пожертву!</b>
+    <span data-i18n="thanksText">Квитанцію Stripe надішле на ваш e-mail. Нехай Бог благословить вас.</span>
+  </div>
+
+  <section class="dn-intro">
+    <p class="kicker" data-i18n="kicker">Пожертва</p>
+    <h1 class="dn-title" data-i18n="title">Підтримати <em>церкву New Hope</em></h1>
+    <p class="dn-lead" data-i18n="lead">Ваша щедрість допомагає церкві служити людям у Бельсько-Бялій: недільні служіння, недільна школа, молодь і домашні групи. Кожна пожертва — велика чи мала — має значення.</p>
+  </section>
+
+  <section class="dn-grid">
+    <figure class="dn-photo">
+      <img src="../img/service.jpg" alt="Недільне служіння в церкві New Hope" data-i18n-attr="alt:photoAlt" width="1280" height="960">
+    </figure>
+
+    <form class="dn-card" id="give-form" novalidate>
+      <div class="dn-freq" role="radiogroup" aria-label="Як часто" data-i18n-attr="aria-label:freqLabel">
+        <button type="button" role="radio" aria-checked="true" data-freq="once" data-i18n="once">Разово</button>
+        <button type="button" role="radio" aria-checked="false" data-freq="monthly"><span aria-hidden="true">♥</span> <span data-i18n="monthly">Щомісяця</span></button>
+      </div>
+
+      <p class="dn-hint" id="amount-hint" data-i18n="hint">Оберіть суму</p>
+      <div class="dn-amounts" role="radiogroup" aria-labelledby="amount-hint"></div>
+
+      <label class="dn-custom" for="amount">
+        <span class="dn-custom__sym" aria-hidden="true">zł</span>
+        <input id="amount" name="amount" type="number" inputmode="decimal" min="5" max="25000" step="1" value="50" aria-describedby="amount-hint">
+        <select id="currency" name="currency" aria-label="Валюта" data-i18n-attr="aria-label:currency">
+          <option value="pln">PLN</option>
+          <option value="eur">EUR</option>
+        </select>
+      </label>
+
+      <button class="dn-submit" type="submit"><span data-i18n="submitOnce">Підтримати</span></button>
+      <p class="dn-msg" id="msg" role="alert" hidden></p>
+
+      <p class="dn-manage" id="manage" hidden><span data-i18n="manageQ">Вже підтримуєте щомісяця?</span> <a id="manage-link" href="#" target="_blank" rel="noopener" data-i18n="manageLink">Керувати пожертвою</a></p>
+      <p class="dn-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg><span data-i18n="secure">Безпечна оплата через Stripe: картка, Apple Pay, Google Pay, BLIK</span></p>
+    </form>
+  </section>
+
+  <section class="dn-other" id="other">
+    <h2 class="dn-other__title" data-i18n="otherTitle">Інші способи</h2>
+    <p class="dn-other__lead" data-i18n="otherLead">Пожертву можна зробити також банківським переказом або через BLIK на номер телефону.</p>
+    <dl class="dn-req">
+      <div class="dn-req__row dn-req__row--wide"><dt data-i18n="recipient">Отримувач</dt><dd><span>KOŚCIÓŁ CHRZEŚCIJAŃSKI „NOWA NADZIEJA” W BIELSKU-BIAŁEJ</span><button type="button" class="dn-copy" data-copy="KOŚCIÓŁ CHRZEŚCIJAŃSKI „NOWA NADZIEJA” W BIELSKU-BIAŁEJ" data-i18n="copy">Копіювати</button></dd></div>
+      <div class="dn-req__row dn-req__row--wide"><dt data-i18n="account">Рахунок (Польща)</dt><dd><span>47 1020 1390 0000 6302 0797 7129</span><button type="button" class="dn-copy" data-copy="47102013900000630207977129" data-i18n="copy">Копіювати</button></dd></div>
+      <div class="dn-req__row dn-req__row--wide"><dt data-i18n="iban">IBAN (з-за кордону)</dt><dd><span>PL47 1020 1390 0000 6302 0797 7129</span><button type="button" class="dn-copy" data-copy="PL47102013900000630207977129" data-i18n="copy">Копіювати</button></dd></div>
+      <div class="dn-req__row"><dt>SWIFT / BIC</dt><dd><span>BPKOPLPW</span><button type="button" class="dn-copy" data-copy="BPKOPLPW" data-i18n="copy">Копіювати</button></dd></div>
+      <div class="dn-req__row"><dt data-i18n="blik">BLIK на номер</dt><dd><span>+48 788 881 887</span><button type="button" class="dn-copy" data-copy="+48788881887" data-i18n="copy">Копіювати</button></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="dn-foot">
+  <p>Kościół Chrześcijański „Nowa Nadzieja” w Bielsku-Białej · ul. Michała Grażyńskiego 20, 43-300 Bielsko-Biała</p>
+  <p><a href="../" data-i18n="backLong">New Hope Church — головна сторінка</a> · <a href="tel:+48788881887">+48 788 881 887</a></p>
+</footer>
+
+<template id="logo-tpl">
+<svg viewBox="0 0 450 450" fill="none" stroke="currentColor" role="img" aria-label="New Hope Church Bielsko-Biała">
+  <defs>
+    <path id="lg-top-ID" d="M 85.9 138.1 A 164 164 0 0 1 384.1 264.7"/>
+    <path id="lg-bot-ID" d="M 79.2 327.1 A 178 178 0 0 0 215.7 402.8"/>
+  </defs>
+  <path d="M 409.4 271 A 190 190 0 1 1 41.5 175.8" stroke-width="2.2"/>
+  <path d="M 90 222 Q 190 108 330 262 M 90 222 Q 190 336 330 185" stroke-width="2.8" stroke-linecap="round"/>
+  <text fill="currentColor" stroke="none" font-family="'Cormorant Garamond',serif" font-size="46" font-weight="300" letter-spacing="1"><textPath href="#lg-top-ID" textLength="455" lengthAdjust="spacing">NEW HOPE CHURCH</textPath></text>
+  <text fill="currentColor" stroke="none" font-family="'Manrope',sans-serif" font-size="26" font-weight="400"><textPath href="#lg-bot-ID" startOffset="2%">Bielsko-Biała</textPath></text>
+</svg>
+</template>
+
+<script src="../donate.js?v=1"></script>
+</body>
+</html>
