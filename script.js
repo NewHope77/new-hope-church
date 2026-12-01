@@ -173,22 +173,20 @@
 
   // theme: light by default, dark on request, remembered
   const root = document.documentElement;
-  const themeBtn = document.querySelector('.theme-toggle');
+  const themeBtns = document.querySelectorAll('.theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   function updateThemeLabel() {
     const light = root.dataset.theme === 'light';
     const label = I18N.t(light ? 'ui.toDark' : 'ui.toLight');
-    themeBtn.setAttribute('aria-label', label);
-    themeBtn.title = label;
-    themeBtn.setAttribute('aria-pressed', String(light));
+    themeBtns.forEach(b => { b.setAttribute('aria-label', label); b.title = label; b.setAttribute('aria-pressed', String(light)); });
     themeMeta.setAttribute('content', light ? '#f6f2ea' : '#000000');
   }
-  themeBtn.addEventListener('click', () => {
+  themeBtns.forEach(b => b.addEventListener('click', () => {
     const light = root.dataset.theme !== 'light';
     if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
     try { localStorage.setItem('nh-theme2', light ? 'light' : 'dark'); } catch (e) {}
     updateThemeLabel();
-  });
+  }));
 
   let startLang = new URLSearchParams(location.search).get('lang');
   if (!startLang) { try { startLang = localStorage.getItem('nh-lang2'); } catch (e) {} }
