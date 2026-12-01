@@ -4,7 +4,7 @@
   // Filled in once Stripe is connected. Empty = online payment not live yet.
   const CONFIG = {
     api: 'https://newhope-donate.pashastelmah1234.workers.dev',
-    portal: '',  // Stripe customer portal login link (billing.stripe.com/p/login/...)
+    portal: 'https://billing.stripe.com/p/login/14AcN6fi5crX4QD1hn4c800',  // Stripe customer portal login link
   };
   // local testing only: ?api=http://localhost:8790
   const params = new URLSearchParams(location.search);
