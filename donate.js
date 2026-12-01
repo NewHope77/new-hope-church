@@ -19,7 +19,7 @@
     uk: {
       pageTitle: 'Підтримати церкву — New Hope Church Bielsko-Biała',
       back: 'На головну', backShort: '← На головну', backLong: 'New Hope Church — головна сторінка',
-      kicker: 'Пожертва', title: 'Підтримати <em>церкву New Hope</em>',
+      kicker: 'Пожертва', title: 'Пожертва',
       lead: 'Ваша щедрість допомагає церкві служити людям у Бельсько-Бялій: недільні служіння, недільна школа, молодь і домашні групи. Кожна пожертва — велика чи мала — має значення.',
       photoAlt: 'Недільне служіння в церкві New Hope',
       freqLabel: 'Як часто', once: 'Разово', monthly: 'Щомісяця', hint: 'Оберіть суму', currency: 'Валюта',
@@ -38,7 +38,7 @@
     pl: {
       pageTitle: 'Wesprzyj kościół — New Hope Church Bielsko-Biała',
       back: 'Strona główna', backShort: '← Strona główna', backLong: 'New Hope Church — strona główna',
-      kicker: 'Darowizna', title: 'Wesprzyj <em>kościół New Hope</em>',
+      kicker: 'Darowizna', title: 'Darowizna',
       lead: 'Twoja hojność pomaga kościołowi służyć ludziom w Bielsku-Białej: niedzielne nabożeństwa, szkółka niedzielna, młodzież i grupy domowe. Każda darowizna — duża czy mała — ma znaczenie.',
       photoAlt: 'Niedzielne nabożeństwo w kościele New Hope',
       freqLabel: 'Jak często', once: 'Jednorazowo', monthly: 'Co miesiąc', hint: 'Wybierz kwotę', currency: 'Waluta',
@@ -57,7 +57,7 @@
     en: {
       pageTitle: 'Support the church — New Hope Church Bielsko-Biała',
       back: 'Home page', backShort: '← Home page', backLong: 'New Hope Church — home page',
-      kicker: 'Give', title: 'Support <em>New Hope Church</em>',
+      kicker: 'Give', title: 'Donate',
       lead: 'Your generosity helps the church serve people in Bielsko-Biała: Sunday services, Sunday school, youth and home groups. Every gift — large or small — makes a difference.',
       photoAlt: 'Sunday service at New Hope Church',
       freqLabel: 'How often', once: 'One-time', monthly: 'Monthly', hint: 'Choose an amount', currency: 'Currency',
