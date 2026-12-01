@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=19">
-<link rel="stylesheet" href="../donate.css?v=5">
+<link rel="stylesheet" href="../donate.css?v=7">
 </head>
 <body class="dn">
 
@@ -47,14 +47,9 @@
 
   <section class="dn-intro">
     <h1 class="dn-title" data-i18n="title">Пожертва</h1>
-    <p class="dn-lead" data-i18n="lead">Ваша щедрість допомагає церкві служити людям у Бельсько-Бялій: недільні служіння, недільна школа, молодь і домашні групи. Кожна пожертва — велика чи мала — має значення.</p>
   </section>
 
   <section class="dn-grid">
-    <figure class="dn-photo">
-      <img src="../img/service.jpg" alt="Недільне служіння в церкві New Hope" data-i18n-attr="alt:photoAlt" width="1280" height="960">
-    </figure>
-
     <form class="dn-card" id="give-form" novalidate>
       <div class="dn-freq" role="radiogroup" aria-label="Як часто" data-i18n-attr="aria-label:freqLabel">
         <button type="button" role="radio" aria-checked="true" data-freq="once" data-i18n="once">Разово</button>
@@ -80,19 +75,18 @@
       <p class="dn-terms"><span data-i18n="termsPre">Підтримуючи, ви погоджуєтесь із</span> <a href="../zasady/" data-i18n="termsLink">правилами пожертв і політикою приватності</a>.</p>
       <p class="dn-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg><span data-i18n="secure">Безпечна оплата через Stripe: Apple Pay, Google Pay або картка</span></p>
     </form>
+    <section class="dn-other" id="other">
+      <h2 class="dn-other__title" data-i18n="otherTitle">Інші способи</h2>
+      <dl class="dn-req">
+        <div class="dn-req__row dn-req__row--wide"><dt data-i18n="recipient">Отримувач</dt><dd><span>KOŚCIÓŁ CHRZEŚCIJAŃSKI „NOWA NADZIEJA” W BIELSKU-BIAŁEJ</span><button type="button" class="dn-copy" data-copy="KOŚCIÓŁ CHRZEŚCIJAŃSKI „NOWA NADZIEJA” W BIELSKU-BIAŁEJ" data-i18n="copy">Копіювати</button></dd></div>
+        <div class="dn-req__row dn-req__row--wide"><dt data-i18n="account">Рахунок (Польща)</dt><dd><span>47 1020 1390 0000 6302 0797 7129</span><button type="button" class="dn-copy" data-copy="47102013900000630207977129" data-i18n="copy">Копіювати</button></dd></div>
+        <div class="dn-req__row dn-req__row--wide"><dt data-i18n="iban">IBAN (з-за кордону)</dt><dd><span>PL47 1020 1390 0000 6302 0797 7129</span><button type="button" class="dn-copy" data-copy="PL47102013900000630207977129" data-i18n="copy">Копіювати</button></dd></div>
+        <div class="dn-req__row"><dt>SWIFT / BIC</dt><dd><span>BPKOPLPW</span><button type="button" class="dn-copy" data-copy="BPKOPLPW" data-i18n="copy">Копіювати</button></dd></div>
+        <div class="dn-req__row"><dt data-i18n="blik">BLIK на номер</dt><dd><span>+48 788 881 887</span><button type="button" class="dn-copy" data-copy="+48788881887" data-i18n="copy">Копіювати</button></dd></div>
+      </dl>
+    </section>
   </section>
 
-  <section class="dn-other" id="other">
-    <h2 class="dn-other__title" data-i18n="otherTitle">Інші способи</h2>
-    <p class="dn-other__lead" data-i18n="otherLead">Пожертву можна зробити також банківським переказом або через BLIK на номер телефону.</p>
-    <dl class="dn-req">
-      <div class="dn-req__row dn-req__row--wide"><dt data-i18n="recipient">Отримувач</dt><dd><span>KOŚCIÓŁ CHRZEŚCIJAŃSKI „NOWA NADZIEJA” W BIELSKU-BIAŁEJ</span><button type="button" class="dn-copy" data-copy="KOŚCIÓŁ CHRZEŚCIJAŃSKI „NOWA NADZIEJA” W BIELSKU-BIAŁEJ" data-i18n="copy">Копіювати</button></dd></div>
-      <div class="dn-req__row dn-req__row--wide"><dt data-i18n="account">Рахунок (Польща)</dt><dd><span>47 1020 1390 0000 6302 0797 7129</span><button type="button" class="dn-copy" data-copy="47102013900000630207977129" data-i18n="copy">Копіювати</button></dd></div>
-      <div class="dn-req__row dn-req__row--wide"><dt data-i18n="iban">IBAN (з-за кордону)</dt><dd><span>PL47 1020 1390 0000 6302 0797 7129</span><button type="button" class="dn-copy" data-copy="PL47102013900000630207977129" data-i18n="copy">Копіювати</button></dd></div>
-      <div class="dn-req__row"><dt>SWIFT / BIC</dt><dd><span>BPKOPLPW</span><button type="button" class="dn-copy" data-copy="BPKOPLPW" data-i18n="copy">Копіювати</button></dd></div>
-      <div class="dn-req__row"><dt data-i18n="blik">BLIK на номер</dt><dd><span>+48 788 881 887</span><button type="button" class="dn-copy" data-copy="+48788881887" data-i18n="copy">Копіювати</button></dd></div>
-    </dl>
-  </section>
 </main>
 
 <footer class="dn-foot">
