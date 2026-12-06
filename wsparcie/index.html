@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=30">
-<link rel="stylesheet" href="../donate.css?v=8">
+<link rel="stylesheet" href="../donate.css?v=10">
 </head>
 <body class="dn">
 
@@ -56,24 +56,26 @@
     </figure>
 
     <form class="dn-card" id="give-form" novalidate>
-      <div class="dn-freq" role="radiogroup" aria-label="Як часто" data-i18n-attr="aria-label:freqLabel">
-        <button type="button" role="radio" aria-checked="true" data-freq="once" data-i18n="once">Разово</button>
-        <button type="button" role="radio" aria-checked="false" data-freq="monthly"><span aria-hidden="true">♥</span> <span data-i18n="monthly">Щомісяця</span></button>
-      </div>
-
+      <!-- one big amount you can type over, a row of quick amounts, monthly as a switch -->
       <p class="dn-hint" id="amount-hint" data-i18n="hint">Оберіть суму</p>
-      <div class="dn-amounts" role="radiogroup" aria-labelledby="amount-hint"></div>
+      <select class="dn-cur" id="currency" name="currency" aria-label="Валюта" data-i18n-attr="aria-label:currency">
+        <option value="pln" selected>PLN</option>
+        <option value="eur">EUR</option>
+      </select>
 
-      <label class="dn-custom" for="amount">
-        <span class="dn-custom__sym" aria-hidden="true">zł</span>
-        <input id="amount" name="amount" type="number" inputmode="decimal" min="5" max="25000" step="1" value="50" aria-describedby="amount-hint">
-        <select id="currency" name="currency" aria-label="Валюта" data-i18n-attr="aria-label:currency">
-          <option value="pln" selected>PLN</option>
-          <option value="eur">EUR</option>
-        </select>
+      <label class="dn-amount" for="amount">
+        <span class="dn-amount__pre" aria-hidden="true"></span>
+        <input id="amount" name="amount" type="number" inputmode="decimal" min="5" max="25000" step="1" value="50" aria-label="Сума" data-i18n-attr="aria-label:amountLabel" aria-describedby="amount-hint">
+        <span class="dn-amount__sym" aria-hidden="true">zł</span>
       </label>
 
-      <button class="dn-submit" type="submit"><span data-i18n="submitOnce">Підтримати</span></button>
+      <div class="dn-amounts" role="radiogroup" aria-labelledby="amount-hint"></div>
+      <button type="button" class="dn-own"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span data-i18n="own">Вписати свою суму</span></button>
+
+      <button type="button" class="dn-monthly" role="switch" aria-checked="false"><span class="dn-monthly__heart" aria-hidden="true">♥</span><span data-i18n="monthly">Щомісяця</span><i class="dn-switch" aria-hidden="true"></i></button>
+      <p class="dn-monthly-note" data-i18n="monthlyNote" hidden>Можна скасувати будь-коли</p>
+
+      <button class="dn-submit" type="submit"><span data-i18n="submitOnce">Підтримати</span><span class="dn-submit__amt"></span></button>
       <p class="dn-msg" id="msg" role="alert" hidden></p>
 
       <p class="dn-manage" id="manage" hidden><span data-i18n="manageQ">Вже підтримуєте щомісяця?</span> <a id="manage-link" href="#" target="_blank" rel="noopener" data-i18n="manageLink">Керувати пожертвою</a></p>
@@ -114,6 +116,6 @@
 </svg>
 </template>
 
-<script src="../donate.js?v=11"></script>
+<script src="../donate.js?v=13"></script>
 </body>
 </html>

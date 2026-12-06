@@ -22,7 +22,7 @@
       kicker: 'Пожертва', title: 'Пожертва',
       lead: 'Ваша щедрість допомагає церкві служити людям у Бельсько-Бялій: недільні служіння, недільна школа, молодь і домашні групи. Кожна пожертва — велика чи мала — має значення.',
       photoAlt: 'Недільне служіння в церкві New Hope',
-      freqLabel: 'Як часто', once: 'Разово', monthly: 'Щомісяця', hint: 'Оберіть суму', currency: 'Валюта',
+      freqLabel: 'Як часто', once: 'Разово', monthly: 'Щомісяця', hint: 'Оберіть суму', currency: 'Валюта', amountLabel: 'Сума', own: 'Вписати свою суму', monthlyNote: 'Можна скасувати будь-коли',
       submitOnce: 'Підтримати', submitMonthly: 'Підтримувати щомісяця', perMonth: '/міс', loading: 'Відкриваємо оплату…',
       manageQ: 'Вже підтримуєте щомісяця?', manageLink: 'Керувати пожертвою',
       secure: 'Безпечна оплата через Stripe: Apple Pay, Google Pay або картка',
@@ -41,7 +41,7 @@
       kicker: 'Darowizna', title: 'Darowizna',
       lead: 'Twoja hojność pomaga kościołowi służyć ludziom w Bielsku-Białej: niedzielne nabożeństwa, szkółka niedzielna, młodzież i grupy domowe. Każda darowizna — duża czy mała — ma znaczenie.',
       photoAlt: 'Niedzielne nabożeństwo w kościele New Hope',
-      freqLabel: 'Jak często', once: 'Jednorazowo', monthly: 'Co miesiąc', hint: 'Wybierz kwotę', currency: 'Waluta',
+      freqLabel: 'Jak często', once: 'Jednorazowo', monthly: 'Co miesiąc', hint: 'Wybierz kwotę', currency: 'Waluta', amountLabel: 'Kwota', own: 'Wpisz własną kwotę', monthlyNote: 'Można anulować w każdej chwili',
       submitOnce: 'Wesprzyj', submitMonthly: 'Wspieraj co miesiąc', perMonth: '/mies.', loading: 'Otwieramy płatność…',
       manageQ: 'Wspierasz już co miesiąc?', manageLink: 'Zarządzaj darowizną',
       secure: 'Bezpieczna płatność przez Stripe: Apple Pay, Google Pay lub karta',
@@ -60,7 +60,7 @@
       kicker: 'Give', title: 'Donate',
       lead: 'Your generosity helps the church serve people in Bielsko-Biała: Sunday services, Sunday school, youth and home groups. Every gift — large or small — makes a difference.',
       photoAlt: 'Sunday service at New Hope Church',
-      freqLabel: 'How often', once: 'One-time', monthly: 'Monthly', hint: 'Choose an amount', currency: 'Currency',
+      freqLabel: 'How often', once: 'One-time', monthly: 'Monthly', hint: 'Choose an amount', currency: 'Currency', amountLabel: 'Amount', own: 'Enter your own amount', monthlyNote: 'Cancel any time',
       submitOnce: 'Donate', submitMonthly: 'Give monthly', perMonth: '/mo', loading: 'Opening checkout…',
       manageQ: 'Already a monthly donor?', manageLink: 'Manage your donation',
       secure: 'Secure payment by Stripe: Apple Pay, Google Pay or card',
@@ -81,12 +81,18 @@
   const amountsBox = $('.dn-amounts');
   const input = $('#amount');
   const select = $('#currency');
-  const sym = $('.dn-custom__sym');
+  const sym = $('.dn-amount__sym');
+  const pre = $('.dn-amount__pre');
+  const amt = $('.dn-submit__amt');
+  const monthlyBtn = $('.dn-monthly');
+  const monthlyNote = $('.dn-monthly-note');
   const submit = $('.dn-submit');
   const msg = $('#msg');
 
   let lang = 'uk', freq = 'once', currency = SYMBOL[select.value] ? select.value : 'pln';
-  sym.textContent = SYMBOL[currency];
+  // € goes before the number, zł after it
+  const setSymbols = () => { pre.textContent = currency === 'eur' ? SYMBOL.eur : ''; sym.textContent = currency === 'eur' ? '' : SYMBOL.pln; };
+  setSymbols();
   [input.min, input.max] = LIMITS[currency];
   const t = k => T[lang][k] ?? T.uk[k];
 
@@ -97,39 +103,55 @@
   // amounts
   const fmt = n => new Intl.NumberFormat(lang === 'en' ? 'en-GB' : lang === 'pl' ? 'pl-PL' : 'uk-UA').format(n);
   function renderAmounts() {
-    const s = SYMBOL[currency];
-    amountsBox.innerHTML = PRESETS[currency].map(v =>
-      `<button type="button" role="radio" aria-checked="false" data-v="${v}">${currency === 'eur' ? s + fmt(v) : fmt(v) + ' ' + s}${freq === 'monthly' ? `<small>${t('perMonth')}</small>` : ''}</button>`).join('');
+    // smallest first; the currency sits by the big amount, so the buttons show numbers only
+    amountsBox.innerHTML = PRESETS[currency].slice().reverse().map(v =>
+      `<button type="button" role="radio" aria-checked="false" data-v="${v}" aria-label="${money(v)}">${fmt(v)}</button>`).join('');
     markAmount();
   }
   function markAmount() {
     const v = Number(input.value);
     amountsBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.v) === v)));
   }
+  const money = v => currency === 'eur' ? SYMBOL.eur + fmt(v) : fmt(v) + ' ' + SYMBOL.pln;
+  // the big number is an input: it grows with what is typed
+  const mirror = document.createElement('span');
+  mirror.className = 'dn-mirror'; mirror.setAttribute('aria-hidden', 'true'); document.body.append(mirror);
+  function fit() {
+    const cs = getComputedStyle(input);
+    // copy the parts one by one: the `font` shorthand comes back empty when tabular numbers are on
+    ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'fontVariantNumeric'].forEach(k => { mirror.style[k] = cs[k]; });
+    mirror.textContent = input.value || '0';
+    input.style.width = (mirror.offsetWidth + 6) + 'px';
+  }
   amountsBox.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    input.value = b.dataset.v; markAmount(); hideMsg();
+    input.value = b.dataset.v; markAmount(); hideMsg(); updateSubmit(); fit();
   });
-  input.addEventListener('input', () => { markAmount(); hideMsg(); });
+  input.addEventListener('input', () => { markAmount(); hideMsg(); updateSubmit(); fit(); });
+  $('.dn-own').addEventListener('click', () => { input.focus(); input.select(); });
+  if (document.fonts) document.fonts.ready.then(fit);
 
   // frequency
-  document.querySelectorAll('[data-freq]').forEach(b => b.addEventListener('click', () => {
-    freq = b.dataset.freq;
-    document.querySelectorAll('[data-freq]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
-    renderAmounts(); updateSubmit();
-  }));
+  monthlyBtn.addEventListener('click', () => {
+    freq = freq === 'monthly' ? 'once' : 'monthly';
+    monthlyBtn.setAttribute('aria-checked', String(freq === 'monthly'));
+    monthlyNote.hidden = freq !== 'monthly';
+    updateSubmit();
+  });
 
   // currency
   select.addEventListener('change', () => {
     currency = select.value;
-    sym.textContent = SYMBOL[currency];
+    setSymbols();
     const [min, max] = LIMITS[currency];
     input.min = min; input.max = max; input.value = DEFAULTS[currency];
-    renderAmounts(); hideMsg();
+    renderAmounts(); hideMsg(); updateSubmit(); fit();
   });
 
   function updateSubmit() {
     submit.firstElementChild.textContent = t(freq === 'monthly' ? 'submitMonthly' : 'submitOnce');
+    const v = Number(String(input.value).replace(',', '.'));
+    amt.textContent = v > 0 ? ' · ' + money(v) : '';
   }
   const showMsg = text => { msg.textContent = text; msg.hidden = false; };
   const hideMsg = () => { msg.hidden = true; };
@@ -147,7 +169,7 @@
       return;
     }
     submit.disabled = true;
-    submit.firstElementChild.textContent = t('loading');
+    submit.firstElementChild.textContent = t('loading'); amt.textContent = '';
     try {
       const res = await fetch(CONFIG.api.replace(/\/$/, '') + '/checkout', {
         method: 'POST',
@@ -192,7 +214,7 @@
     document.title = t('pageTitle');
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     try { localStorage.setItem('nh-lang3', lang); } catch (e) {}
-    renderAmounts(); updateSubmit(); updateTheme();
+    renderAmounts(); updateSubmit(); updateTheme(); fit();
   }
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
     applyLang(b.dataset.lang);
