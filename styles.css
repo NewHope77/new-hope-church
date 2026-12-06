@@ -157,8 +157,20 @@ main{overflow-x:clip}
 
 /* sunday */
 .sunday{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.sunday__big{font:800 clamp(72px,10vw,150px)/.85 var(--display);letter-spacing:-.05em;
-  background:linear-gradient(180deg,var(--glow),var(--glow2) 60%,transparent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sunday__big{display:flex;align-items:flex-start;font:800 clamp(72px,10vw,150px)/1 var(--display);letter-spacing:-.05em;color:var(--ink)}
+/* each digit is a strip of numbers that rolls up and stops on the right one */
+.roll{position:relative;display:inline-block;height:1em;clip-path:inset(0 -40%)}
+.roll__size{visibility:hidden}
+.roll__strip{position:absolute;left:0;right:0;top:0;text-align:center;transform:translateY(0);will-change:transform}
+.roll__strip span{display:block;height:1em}
+.sunday__big.is-in .roll__strip{transform:translateY(calc(-100% + 100% / var(--n)));transition:transform 1.2s cubic-bezier(.2,.75,.15,1)}
+.sunday__big.is-in .roll:nth-child(2) .roll__strip{transition-duration:1.45s;transition-delay:.05s}
+.sunday__big.is-in .roll:nth-child(4) .roll__strip{transition-duration:1.7s;transition-delay:.1s}
+.sunday__big.is-in .roll:nth-child(5) .roll__strip{transition-duration:2s;transition-delay:.15s}
+/* the colon ticks like a clock once the time has landed */
+.sunday__colon{display:inline-block;margin:0 .02em;animation:colon-tick 2s ease-in-out 2.4s infinite}
+@keyframes colon-tick{0%,40%{opacity:1}50%,90%{opacity:.12}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.roll__strip{transform:translateY(calc(-100% + 100% / var(--n)))!important;transition:none!important}.sunday__colon{animation:none}}
 .steps{list-style:none;margin:0;padding:0}
 .steps li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
 .steps li:last-child{border-bottom:1px solid var(--line)}
