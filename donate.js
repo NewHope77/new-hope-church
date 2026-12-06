@@ -85,7 +85,7 @@
   const submit = $('.dn-submit');
   const msg = $('#msg');
 
-  let lang = 'en', freq = 'once', currency = SYMBOL[select.value] ? select.value : 'pln';
+  let lang = 'uk', freq = 'once', currency = SYMBOL[select.value] ? select.value : 'pln';
   sym.textContent = SYMBOL[currency];
   [input.min, input.max] = LIMITS[currency];
   const t = k => T[lang][k] ?? T.uk[k];
@@ -183,7 +183,7 @@
 
   // language
   function applyLang(next) {
-    lang = T[next] ? next : 'en';
+    lang = T[next] ? next : 'uk';
     root.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split(';').forEach(pair => {
@@ -191,7 +191,7 @@
     }));
     document.title = t('pageTitle');
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    try { localStorage.setItem('nh-lang2', lang); } catch (e) {}
+    try { localStorage.setItem('nh-lang3', lang); } catch (e) {}
     renderAmounts(); updateSubmit(); updateTheme();
   }
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
@@ -218,6 +218,6 @@
   });
 
   let start = params.get('lang');
-  if (!start) { try { start = localStorage.getItem('nh-lang2'); } catch (e) {} }
-  applyLang(start || 'en');
+  if (!start) { try { start = localStorage.getItem('nh-lang3'); } catch (e) {} }
+  applyLang(start || 'uk');
 })();

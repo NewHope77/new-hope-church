@@ -189,8 +189,8 @@
   }));
 
   let startLang = new URLSearchParams(location.search).get('lang');
-  if (!startLang) { try { startLang = localStorage.getItem('nh-lang2'); } catch (e) {} }
-  I18N.apply(startLang || 'en');
+  if (!startLang) { try { startLang = localStorage.getItem('nh-lang3'); } catch (e) {} }
+  I18N.apply(startLang || 'uk');
 
 
   // hero badge: turns faster while the pointer is over it, then settles back

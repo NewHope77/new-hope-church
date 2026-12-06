@@ -177,7 +177,7 @@ window.I18N = (() => {
   const LANGS = ['uk', 'pl', 'en'];
   const orig = {};      // Ukrainian markup captured from the page
   const origAttr = {};  // key -> original attribute value
-  let lang = 'en';
+  let lang = 'uk';
 
   // capture originals once, before anything is translated
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -195,7 +195,7 @@ window.I18N = (() => {
 
   const listeners = [];
   const apply = next => {
-    lang = LANGS.includes(next) ? next : 'en';
+    lang = LANGS.includes(next) ? next : 'uk';
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-attr]').forEach(el => {
@@ -207,7 +207,7 @@ window.I18N = (() => {
     document.title = t('meta.title');
     document.querySelector('meta[name="description"]').setAttribute('content', t('meta.desc'));
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    try { localStorage.setItem('nh-lang2', lang); } catch (e) {}
+    try { localStorage.setItem('nh-lang3', lang); } catch (e) {}
     listeners.forEach(fn => fn(lang));
   };
 

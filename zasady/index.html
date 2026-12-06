@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="uk" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,7 +40,7 @@
 <main class="dn-main legal">
 
 <!-- ===================== POLSKI (wersja wiążąca) ===================== -->
-<article lang="pl" data-for="pl">
+<article lang="pl" data-for="pl" hidden>
   <p class="kicker">Wersja z 30.11.2026</p>
   <h1 class="dn-title">Zasady darowizn i <em>polityka prywatności</em></h1>
 
@@ -87,7 +87,7 @@
 </article>
 
 <!-- ===================== УКРАЇНСЬКА ===================== -->
-<article lang="uk" data-for="uk" hidden>
+<article lang="uk" data-for="uk">
   <p class="kicker">Версія від 30.11.2026 · переклад, обов'язкова польська версія</p>
   <h1 class="dn-title">Правила пожертв і <em>політика приватності</em></h1>
 
@@ -211,7 +211,7 @@
   const tpl = document.getElementById('logo-tpl').innerHTML;
   document.querySelectorAll('[data-logo]').forEach((el, i) => { el.innerHTML = tpl.replaceAll('-ID', '-z' + i); });
   const themeBtn = document.querySelector('.theme-toggle');
-  let lang = 'en';
+  let lang = 'uk';
   function updateTheme() {
     const light = root.dataset.theme === 'light';
     const label = T[lang][light ? 'toDark' : 'toLight'];
@@ -219,13 +219,13 @@
     document.querySelector('meta[name="theme-color"]').content = light ? '#f6f2ea' : '#000000';
   }
   function apply(next) {
-    lang = T[next] ? next : 'en';
+    lang = T[next] ? next : 'uk';
     root.lang = lang;
     document.querySelectorAll('[data-for]').forEach(a => { a.hidden = a.dataset.for !== lang; });
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[lang][el.dataset.t]; });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     document.title = T[lang].title;
-    try { localStorage.setItem('nh-lang2', lang); } catch (e) {}
+    try { localStorage.setItem('nh-lang3', lang); } catch (e) {}
     updateTheme();
   }
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
@@ -238,8 +238,8 @@
     updateTheme();
   });
   let start = new URLSearchParams(location.search).get('lang');
-  if (!start) { try { start = localStorage.getItem('nh-lang2'); } catch (e) {} }
-  apply(start || 'en');
+  if (!start) { try { start = localStorage.getItem('nh-lang3'); } catch (e) {} }
+  apply(start || 'uk');
 })();
 </script>
 </body>
