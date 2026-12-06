@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=30">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Church","name":"New Hope Church Bielsko-Biała","alternateName":"Церква New Hope","address":{"@type":"PostalAddress","streetAddress":"ul. Michała Grażyńskiego 20","postalCode":"43-300","addressLocality":"Bielsko-Biała","addressCountry":"PL"},"telephone":"+48788881887","geo":{"@type":"GeoCoordinates","latitude":49.8303965,"longitude":19.0500375},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00"},"sameAs":["https://www.instagram.com/new.hopechurchbb/","https://t.me/+852F0uPRACFiYjYy"]}
 </script>
@@ -36,9 +36,9 @@
     <a href="#about" data-i18n="nav.about">Хто ми</a>
     <a href="#sunday" data-i18n="nav.sunday">Неділя</a>
     <a href="#ministries" data-i18n="nav.ministries">Служіння</a>
-    <template data-off="cafe"><a href="#cafe" data-i18n="nav.cafe">Кав'ярня</a></template>
+    <a href="#cafe" data-i18n="nav.cafe">Кав'ярня</a>
     <a href="#life" data-i18n="nav.life">Життя церкви</a>
-    <a href="#give" data-i18n="nav.give">Підтримати</a>
+    <a href="#give" class="nav__give-link" data-i18n="nav.give">Підтримати</a>
     <a href="#visit" class="nav__cta" data-i18n="nav.cta">Прийти в неділю</a>
     <button class="theme-toggle theme-toggle--menu" type="button" aria-label="Світла тема" title="Світла тема">
       <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -194,26 +194,36 @@
   </div>
 </section>
 
-<!-- CAFE: temporarily off (Paul, 30.11.2026). To bring back: remove the <template> wrapper here and in the nav, restore kickers 04–08 -->
-<template data-off="cafe">
+<!-- CAFE: prices are a suggested donation, paid through the same Stripe donation flow -->
 <section class="cafe section" id="cafe">
   <div class="cafe__text">
     <p class="kicker reveal" data-i18n="cafe.kicker">04 — Кав'ярня</p>
-    <h2 class="h2 reveal" data-i18n="cafe.h2">Кава після <em>служіння</em></h2>
-    <p class="reveal" data-i18n="cafe.p">Після недільного служіння ми не поспішаємо додому. У церковній кав'ярні можна взяти каву, посидіти, поговорити і познайомитися. Саме тут новенькі найшвидше стають своїми.</p>
+    <h2 class="h2 reveal" data-i18n="cafe.h2">Кава, що <em>благословляє</em></h2>
+    <p class="reveal" data-i18n="cafe.p">Після служіння ми не поспішаємо додому. Церковна кав'ярня — не бізнес, а місце зустрічі: смачна кава, холодні напої влітку і час поговорити. Кава — наш подарунок, а ваша пожертва стає благословенням для церкви.</p>
     <p class="cafe__note reveal" data-i18n="cafe.note">Щонеділі після служіння · ul. Michała Grażyńskiego 20</p>
   </div>
   <div class="cafe__media">
     <button class="cafe__img reveal" type="button" data-gallery="img/cafe-coffee.jpg|cap.coffee;img/cafe.jpg|cap.cafe" data-title="cafe.title"><img src="img/cafe-coffee.jpg" alt="Кава після служіння" data-i18n-attr="alt:cap.coffee" width="720" height="1280" loading="lazy"></button>
     <button class="cafe__img reveal" type="button" data-gallery="img/cafe.jpg|cap.cafe;img/cafe-coffee.jpg|cap.coffee" data-title="cafe.title"><img src="img/cafe.jpg" alt="Кав'ярня New Hope" data-i18n-attr="alt:cap.cafe" width="1280" height="960" loading="lazy"></button>
   </div>
+  <div class="menu reveal">
+    <div class="menu__head"><span class="menu__title" data-i18n="cafe.menu">Меню</span><span class="menu__sub" data-i18n="cafe.menuSub">рекомендована пожертва</span></div>
+    <ul class="menu__list">
+      <li><button class="menu__item" type="button" data-amount="5" data-item="espresso"><svg class="menu__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22h18v6a9 9 0 0 1-9 9a9 9 0 0 1-9-9z"/><path d="M32 24h2.5a3.5 3.5 0 0 1 0 7H31"/><path d="M9 41h28"/><path d="M20 9c-1.5 2 1.5 4 0 6M26 9c-1.5 2 1.5 4 0 6"/></svg><span class="menu__name" data-i18n="cafe.i.espresso">Espresso</span><span class="menu__price">5&nbsp;zł</span></button></li>
+      <li><button class="menu__item" type="button" data-amount="6" data-item="americano"><svg class="menu__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 16h20v18a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z"/><path d="M33 20h3a4 4 0 0 1 0 8h-3"/><path d="M19 5c-1.5 2 1.5 4 0 6M27 5c-1.5 2 1.5 4 0 6"/></svg><span class="menu__name" data-i18n="cafe.i.americano">Americano</span><span class="menu__price">6&nbsp;zł</span></button></li>
+      <li><button class="menu__item" type="button" data-amount="8" data-item="cappuccino"><svg class="menu__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 25h24l-2.4 10.6a5 5 0 0 1-4.9 3.9H18.3a5 5 0 0 1-4.9-3.9z"/><path d="M12.5 25c1.6-3.6 5.6-5.5 10.5-5.5s8.9 1.9 10.5 5.5"/><path d="M19 15.5h.01M23 13h.01M27 15.5h.01"/><path d="M34.3 28h1.7a3 3 0 0 1 0 6h-2.8"/><path d="M8 43.5h30"/></svg><span class="menu__name" data-i18n="cafe.i.cappuccino">Cappuccino</span><span class="menu__price">8&nbsp;zł</span></button></li>
+      <li><button class="menu__item" type="button" data-amount="10" data-item="flatwhite"><svg class="menu__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="23" cy="24" r="18"/><circle cx="23" cy="24" r="11.5"/><path d="M34.5 22h3.5a2 2 0 0 1 0 4h-3.5"/><path d="M23 29.5c-4-2.8-6-4.9-6-7.3a3 3 0 0 1 6-.9a3 3 0 0 1 6 .9c0 2.4-2 4.5-6 7.3z"/></svg><span class="menu__name" data-i18n="cafe.i.flatwhite">Flat white</span><span class="menu__price">10&nbsp;zł</span></button></li>
+      <li><button class="menu__item" type="button" data-amount="10" data-item="latte"><svg class="menu__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 9h18l-2.6 31.2a3 3 0 0 1-3 2.8h-6.8a3 3 0 0 1-3-2.8z"/><path d="M16.3 23c2.6 1.6 5.2 1.6 7.7 0s5.2-1.6 7.7 0"/><path d="M28.5 3.5 25 17"/></svg><span class="menu__name" data-i18n="cafe.i.latte">Coffee latte</span><span class="menu__price">10&nbsp;zł</span></button></li>
+    </ul>
+    <p class="menu__hint" data-i18n="cafe.hint">Оберіть напій і відразу оплатіть Apple Pay, Google Pay або карткою. Можна й готівкою на місці.</p>
+    <p class="menu__msg" id="cafe-msg" role="alert" hidden></p>
+  </div>
 </section>
-</template>
 
 <!-- PARTNERS -->
 <section class="partners section" id="partners">
   <div class="partners__head">
-    <p class="kicker reveal" data-i18n="partners.kicker">04 — Партнерство</p>
+    <p class="kicker reveal" data-i18n="partners.kicker">05 — Партнерство</p>
     <h2 class="h2 reveal" data-i18n="partners.h2">Разом <em>молимося за Європу</em></h2>
     <p class="partners__lead reveal" data-i18n="partners.lead">Церква New Hope співпрацює з міжнародними християнськими ініціативами, які об'єднують Україну та Європу в молитві.</p>
   </div>
@@ -247,7 +257,7 @@
 <!-- LIFE / GALLERY -->
 <section class="life section" id="life">
   <div class="life__head">
-    <p class="kicker reveal" data-i18n="life.kicker">05 — Життя церкви</p>
+    <p class="kicker reveal" data-i18n="life.kicker">06 — Життя церкви</p>
     <h2 class="h2 reveal" data-i18n="life.h2">Моменти, <em>які ми бережемо</em></h2>
   </div>
   <div class="masonry">
@@ -278,7 +288,7 @@
 <!-- GIVE -->
 <section class="give section" id="give">
   <div class="give__text">
-    <p class="kicker reveal" data-i18n="give.kicker">06 — Пожертва</p>
+    <p class="kicker reveal" data-i18n="give.kicker">07 — Пожертва</p>
     <h2 class="h2 reveal" data-i18n="give.h2">Підтримати <em>церкву</em></h2>
     <p class="reveal" data-i18n="give.p">Якщо хочеш підтримати служіння New Hope, пожертву можна зробити онлайн — карткою, Apple Pay чи Google Pay, разово або щомісяця, — а також банківським переказом. Дякуємо за кожен внесок — він допомагає церкві служити людям у Бельсько-Бялій і далі.</p>
     <p class="give__cta reveal"><a href="wsparcie/" class="btn btn--light" data-i18n="give.online">Пожертвувати онлайн</a></p>
@@ -308,7 +318,7 @@
 
 <!-- VISIT -->
 <section class="visit section" id="visit">
-  <p class="kicker reveal" data-i18n="visit.kicker">07 — Як нас знайти</p>
+  <p class="kicker reveal" data-i18n="visit.kicker">08 — Як нас знайти</p>
   <h2 class="h2 visit__title reveal" data-i18n="visit.h2">Неділя. 10:00.<br><em>Приходь як є.</em></h2>
   <div class="visit__grid">
     <div class="visit__info">
@@ -365,14 +375,16 @@
     <path id="lg-top-ID" d="M 85.9 138.1 A 164 164 0 0 1 384.1 264.7"/>
     <path id="lg-bot-ID" d="M 79.2 327.1 A 178 178 0 0 0 215.7 402.8"/>
   </defs>
+  <path class="lg-fish" d="M 90 222 Q 190 108 330 262 M 90 222 Q 190 336 330 185" stroke-width="2.8" stroke-linecap="round"/>
+  <g class="lg-ring">
   <path d="M 409.4 271 A 190 190 0 1 1 41.5 175.8" stroke-width="2.2"/>
-  <path d="M 90 222 Q 190 108 330 262 M 90 222 Q 190 336 330 185" stroke-width="2.8" stroke-linecap="round"/>
   <text fill="currentColor" stroke="none" font-family="'Cormorant Garamond',serif" font-size="46" font-weight="300" letter-spacing="1"><textPath href="#lg-top-ID" textLength="455" lengthAdjust="spacing">NEW HOPE CHURCH</textPath></text>
   <text fill="currentColor" stroke="none" font-family="'Manrope',sans-serif" font-size="26" font-weight="400"><textPath href="#lg-bot-ID" startOffset="2%">Bielsko-Biała</textPath></text>
+  </g>
 </svg>
 </template>
 
-<script src="i18n.js?v=22"></script>
-<script src="script.js?v=22"></script>
+<script src="i18n.js?v=28"></script>
+<script src="script.js?v=29"></script>
 </body>
 </html>

@@ -193,6 +193,38 @@
   I18N.apply(startLang || 'en');
 
 
+  // hero badge: turns faster while the pointer is over it, then settles back
+  const badge = document.querySelector('.hero__badge');
+  if (badge) {
+    const speed = r => { if (badge.getAnimations) badge.getAnimations({ subtree: true }).forEach(a => a.updatePlaybackRate && a.updatePlaybackRate(r)); };
+    badge.addEventListener('pointerenter', () => speed(3));
+    badge.addEventListener('pointerleave', () => speed(1));
+  }
+
+  // café: tap a drink → Stripe Checkout for that suggested donation (same service as /wsparcie/)
+  const DONATE_API = 'https://newhope-donate.pashastelmah1234.workers.dev';
+  const cafeMsg = document.getElementById('cafe-msg');
+  const cafeItems = document.querySelectorAll('.menu__item');
+  const cafeReset = b => { b.removeAttribute('aria-busy'); b.removeAttribute('aria-label'); };
+  cafeItems.forEach(btn => btn.addEventListener('click', async () => {
+    if (document.querySelector('.menu__item[aria-busy="true"]')) return;
+    // the price stays put and gets a small spinner; screen readers hear "opening payment"
+    btn.setAttribute('aria-busy', 'true'); btn.setAttribute('aria-label', I18N.t('cafe.loading')); cafeMsg.hidden = true;
+    try {
+      const res = await fetch(DONATE_API + '/checkout', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: Number(btn.dataset.amount), frequency: 'once', currency: 'pln', lang: I18N.lang }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) throw new Error(data.error || 'stripe');
+      location.href = data.url;
+    } catch (e) {
+      cafeMsg.textContent = I18N.t('cafe.err'); cafeMsg.hidden = false; cafeReset(btn);
+    }
+  }));
+  // coming back from the payment page with the Back button
+  window.addEventListener('pageshow', () => cafeItems.forEach(cafeReset));
+
   // give: copy bank details to clipboard
   document.querySelectorAll('.give__copy').forEach(btn => btn.addEventListener('click', async () => {
     const text = btn.dataset.copy;
