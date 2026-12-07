@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=33">
-<link rel="stylesheet" href="xmas.css?v=4">
+<link rel="stylesheet" href="xmas.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Church","name":"New Hope Church Bielsko-Biała","alternateName":"Церква New Hope","address":{"@type":"PostalAddress","streetAddress":"ul. Michała Grażyńskiego 20","postalCode":"43-300","addressLocality":"Bielsko-Biała","addressCountry":"PL"},"telephone":"+48788881887","geo":{"@type":"GeoCoordinates","latitude":49.8303965,"longitude":19.0500375},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00"},"sameAs":["https://www.instagram.com/new.hopechurchbb/","https://t.me/+852F0uPRACFiYjYy"]}
 </script>
@@ -94,18 +94,21 @@
   </div>
 </section>
 
-<!-- CHRISTMAS 2026: a block like the others; hides itself after the service (data-until); styles in xmas.css, lights in xmas.js -->
-<section class="xmas section" id="christmas" aria-labelledby="xmas-title" data-until="2026-12-27T14:00:00+01:00">
-  <div class="xmas__text">
-    <p class="kicker reveal" data-i18n="xmas.kicker">Різдво Христове</p>
-    <h2 class="h2 reveal" id="xmas-title" data-i18n="xmas.h2">Святкуємо народження <em>Ісуса</em></h2>
-    <p class="xmas__when reveal"><b>27</b><time datetime="2026-12-27T10:00+01:00"><span data-i18n="xmas.when">грудня<small>неділя, 10:00</small></span></time></p>
-    <p class="xmas__lead reveal" data-i18n="xmas.lead">Запрошуємо на святкове різдвяне служіння. Приходь із родиною та друзями.</p>
-    <blockquote class="xmas__verse reveal" data-i18n="xmas.verse">«Сьогодні народився для вас Спаситель, Який є Христос Господь»<small>Луки 2:11</small></blockquote>
-    <a href="#visit" class="btn btn--light reveal" data-i18n="xmas.cta">Як нас знайти</a>
-  </div>
-  <div class="xmas__wreath" aria-hidden="true">
-    <div class="xwreath"><div class="xsway" data-lights="wreath"><img src="img/xmas/wreath-560.webp?v=2" srcset="img/xmas/wreath-560.webp?v=2 560w, img/xmas/wreath-1024.webp?v=2 1024w" sizes="(max-width:960px) 80vw, 480px" width="1024" height="1011" alt="" loading="lazy"></div></div>
+<!-- CHRISTMAS 2026: a full-width green block with the whole garland on top; hides itself after the service (data-until); styles in xmas.css, lights in xmas.js -->
+<section class="xmas" id="christmas" aria-labelledby="xmas-title" data-until="2026-12-27T14:00:00+01:00">
+  <div class="xgarland" aria-hidden="true"><div class="xsway" data-lights="garland-full"><img src="img/xmas/garland-full-1600.webp" srcset="img/xmas/garland-full-1000.webp 1000w, img/xmas/garland-full-1600.webp 1600w, img/xmas/garland-full-2400.webp 2400w" sizes="clamp(640px, 100vw, 1500px)" width="2400" height="600" alt="" loading="lazy"></div></div>
+  <div class="xmas__inner">
+    <div class="xmas__text">
+      <p class="kicker reveal" data-i18n="xmas.kicker">Різдво Христове</p>
+      <h2 class="xmas__title reveal" id="xmas-title" data-i18n="xmas.h2">Святкуємо народження <em>Ісуса</em></h2>
+      <p class="xmas__when reveal"><b>27</b><time datetime="2026-12-27T10:00+01:00"><span data-i18n="xmas.when">грудня<small>неділя, 10:00</small></span></time></p>
+      <p class="xmas__lead reveal" data-i18n="xmas.lead">Запрошуємо на святкове різдвяне служіння. Приходь із родиною та друзями.</p>
+      <blockquote class="xmas__verse reveal" data-i18n="xmas.verse">«Сьогодні народився для вас Спаситель, Який є Христос Господь»<small>Луки 2:11</small></blockquote>
+      <a href="#visit" class="btn btn--xmas reveal" data-i18n="xmas.cta">Як нас знайти</a>
+    </div>
+    <div class="xmas__wreath" aria-hidden="true">
+      <div class="xwreath"><div class="xsway" data-lights="wreath"><img src="img/xmas/wreath-560.webp?v=2" srcset="img/xmas/wreath-560.webp?v=2 560w, img/xmas/wreath-1024.webp?v=2 1024w" sizes="(max-width:960px) 74vw, 440px" width="1024" height="1011" alt="" loading="lazy"></div></div>
+    </div>
   </div>
 </section>
 
@@ -412,6 +415,6 @@
 
 <script src="i18n.js?v=30"></script>
 <script src="script.js?v=31"></script>
-<script src="xmas.js?v=4"></script>
+<script src="xmas.js?v=5"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-/* Christmas 2026: realistic fir wreaths with twinkling fairy lights, the 27 December block, decor in the sections (see xmas.js) */
+/* Christmas 2026: realistic fir wreaths and a garland with twinkling fairy lights, the 27 December block, decor in the sections (see xmas.js) */
 
 /* ---- shared: a cut-out photo that settles in, then sways a little; lights glow on its real bulbs ---- */
-.xwreath,.xsprig,.xbaubles{position:absolute;pointer-events:none}
-.xwreath img,.xsprig img{display:block;width:100%;height:auto}
+.xwreath,.xgarland,.xsprig,.xbaubles{position:absolute;pointer-events:none}
+.xwreath img,.xgarland img,.xsprig img{display:block;width:100%;height:auto}
 .xsway{position:relative}
 /* a warm glow over each real bulb; only opacity changes, so it stays cheap */
 .xlt{position:absolute;width:5%;aspect-ratio:1;margin:-2.5% 0 0 -2.5%;border-radius:50%;opacity:0;
@@ -28,29 +28,49 @@
 @media (max-width:960px){.hero__badge:has(.xwreath){width:92px;top:104px;right:calc(var(--pad) + 26px)}.hero .kicker{max-width:calc(100% - 150px)}}
 @media (max-width:520px){.hero__badge:has(.xwreath){width:70px;top:98px;right:calc(var(--pad) + 20px)}.hero .kicker{max-width:calc(100% - 118px)}}
 
-/* ---- the 27 December block: laid out like the other sections, on the page background ---- */
-:root{--xred:#ec6075}
-:root[data-theme="light"]{--xred:#b3122e}
-.xmas{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,5vw,80px)}
-.xmas__text{max-width:600px}
-.xmas .h2{margin-bottom:30px;text-wrap:balance}
-.xmas .h2 em{color:var(--xred)}
-/* the date: a big 27 like the big 10:00 below, month and time beside it */
-.xmas__when{display:flex;align-items:center;gap:18px;margin:0 0 26px}
-.xmas__when b{font:800 clamp(64px,7vw,104px)/.8 var(--display);letter-spacing:-.05em;color:var(--ink)}
-.xmas__when span{display:block;padding-left:18px;border-left:2px solid var(--xred);font:600 15px/1.45 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--xred)}
-.xmas__when span small{display:block;font:500 16px/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--mute)}
-.xmas__lead{margin:0 0 26px;max-width:520px;color:var(--mute);font-size:clamp(17px,1.3vw,19px);text-wrap:pretty}
-.xmas__verse{margin:0 0 34px;max-width:520px;padding-left:18px;border-left:2px solid var(--xred);font:300 italic clamp(21px,1.8vw,26px)/1.35 var(--serif);color:var(--ink)}
-.xmas__verse small{display:block;margin-top:8px;font:500 12px var(--display);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--faint)}
-/* the wreath right on the page, like a photo cut-out (its soft shadow is baked into the picture) */
-.xmas__wreath{position:relative;width:clamp(300px,34vw,480px)}
+/* ---- the 27 December block: full width, deep pine green, the whole garland across the top ---- */
+/* --gw: the garland's width; on phones it is wider than the screen, from 640px to 1500px it runs edge to edge
+   with its tips at the page edges, wider screens show it whole, ending inside the green */
+.xmas{--gw:clamp(640px,100vw,1500px);--gt:clamp(10px,1.6vw,26px);position:relative;overflow:clip;isolation:isolate;color:#f4f1ea;
+  background:radial-gradient(700px 620px at 78% 64%,rgba(255,196,110,.14),transparent 70%),linear-gradient(160deg,#143826,#0b2118);
+  padding:calc(var(--gt) + var(--gw) * .25 + clamp(4px,1.2vw,20px)) var(--pad) clamp(64px,7vw,104px)}
+.xgarland{top:var(--gt);left:50%;width:var(--gw);margin-left:calc(var(--gw) / -2);z-index:0}
+/* drops in, then breathes */
+.xgarland .xsway{opacity:0;transform:translateY(-24%)}
+.xgarland.is-in .xsway{opacity:1;transform:none;transition:opacity .7s ease-out,transform 1.2s cubic-bezier(.25,1.25,.4,1);
+  animation:xmas-breathe 14s ease-in-out 1.3s infinite}
+@keyframes xmas-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.xgarland .xlt{width:2.1%;margin:-1.05% 0 0 -1.05%}
+
+.xmas__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,64px)}
+.xmas__text{max-width:560px}
+.xmas .kicker{color:#f2c66d;margin-bottom:18px}
+.xmas__title{font:600 clamp(32px,4vw,52px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 26px;text-wrap:balance}
+.xmas__title em{color:#f2c66d;font-size:1.12em;letter-spacing:0}
+/* the date: a big 27, month and time beside it */
+.xmas__when{display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.xmas__when b{font:800 clamp(56px,6vw,84px)/.8 var(--display);letter-spacing:-.05em;color:#f4f1ea}
+.xmas__when span{display:block;padding-left:16px;border-left:2px solid #d9213e;font:600 15px/1.45 var(--display);letter-spacing:.04em;text-transform:uppercase;color:#f2c66d}
+.xmas__when span small{display:block;font:500 15px/1.45 var(--sans);letter-spacing:0;text-transform:none;color:rgba(244,241,234,.8)}
+.xmas__lead{margin:0 0 24px;color:rgba(244,241,234,.78);font-size:clamp(17px,1.3vw,19px);text-wrap:pretty}
+.xmas__verse{margin:0 0 30px;padding-left:18px;border-left:2px solid #d9213e;font:300 italic clamp(20px,1.7vw,24px)/1.35 var(--serif);color:#f4f1ea}
+.xmas__verse small{display:block;margin-top:8px;font:500 12px var(--display);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:rgba(244,241,234,.6)}
+.xmas .btn--xmas{background:#f4f1ea;color:#0b2118}
+.xmas .btn--xmas:hover{background:#f2c66d;color:#0b2118}
+/* the wreath; its soft shadow is baked into the picture */
+.xmas__wreath{position:relative;width:clamp(280px,32vw,440px)}
 .xmas__wreath .xwreath{position:relative}
+
 @media (max-width:960px){
-  .xmas{grid-template-columns:1fr;gap:26px}
-  .xmas__wreath{order:-1;justify-self:center;width:min(82vw,380px)}
+  .xmas__inner{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px}
+  .xmas__wreath{order:-1;width:min(74vw,330px)}
+  .xmas__text{max-width:600px}
+  .xmas__when{justify-content:center}
+  .xmas__when span{text-align:left}
+  .xmas__verse{border-left:0;padding-left:0}
+  .xmas__verse::before{content:"";display:block;width:36px;height:2px;margin:0 auto 14px;background:#d9213e}
 }
-@media (max-width:520px){.xmas .btn{width:100%}}
+@media (max-width:520px){.xmas .btn--xmas{width:100%}}
 
 /* ---- the sections below: fir sprigs coming in from the page edge, glass baubles on threads, a wreath in the footer ---- */
 .section:has(> .xsprig,> .xbaubles){position:relative}
@@ -87,7 +107,7 @@
 .footer__badge .footer__logo{position:relative;z-index:1}
 
 @media (prefers-reduced-motion:reduce){
-  .xwreath .xsway,.xbauble{opacity:1;transform:none}
+  .xwreath .xsway,.xgarland .xsway,.xbauble{opacity:1;transform:none}
   .xsprig .xsway{opacity:1;transform:rotate(var(--rot,0deg))}
   .xlt{opacity:.8}
 }
