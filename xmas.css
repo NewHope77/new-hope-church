@@ -28,19 +28,24 @@
 @media (max-width:960px){.hero__badge:has(.xwreath){width:92px;top:104px;right:calc(var(--pad) + 26px)}.hero .kicker{max-width:calc(100% - 150px)}}
 @media (max-width:520px){.hero__badge:has(.xwreath){width:70px;top:98px;right:calc(var(--pad) + 20px)}.hero .kicker{max-width:calc(100% - 118px)}}
 
-/* ---- the 27 December block: full width, deep pine green, the whole garland across the top ---- */
-/* --gw: the garland's width; on phones it is wider than the screen, from 640px to 1500px it runs edge to edge
-   with its tips at the page edges, wider screens show it whole, ending inside the green */
-.xmas{--gw:clamp(640px,100vw,1500px);--gt:clamp(10px,1.6vw,26px);position:relative;overflow:clip;isolation:isolate;color:#f4f1ea;
+/* ---- the 27 December block: full width, deep pine green; a thin garland across the whole screen on its top edge ---- */
+/* --gh: the garland's height. Its middle sits right on the seam: half over the hero, half over the green */
+main{--gh:clamp(76px,8.5vw,140px)}
+.hero:has(+ .xmas){padding-bottom:calc(48px + var(--gh) * .5)}
+.xmas{position:relative;z-index:1;isolation:isolate;color:#f4f1ea;
   background:radial-gradient(700px 620px at 78% 64%,rgba(255,196,110,.14),transparent 70%),linear-gradient(160deg,#143826,#0b2118);
-  padding:calc(var(--gt) + var(--gw) * .25 + clamp(4px,1.2vw,20px)) var(--pad) clamp(64px,7vw,104px)}
-.xgarland{top:var(--gt);left:50%;width:var(--gw);margin-left:calc(var(--gw) / -2);z-index:0}
+  padding:calc(var(--gh) * .5 + clamp(36px,5vw,72px)) var(--pad) clamp(64px,7vw,104px)}
+/* seven copies of one seamless tile, centred; main clips what runs past the screen */
+.xgarland{left:0;right:0;top:calc(var(--gh) * -.5);height:var(--gh);z-index:2}
+.xgarland .xsway{height:100%;display:flex;justify-content:center}
+.xgl{flex:none;display:block;position:relative;height:100%;margin-left:-1px}
+.xgarland .xgl img{width:auto;height:100%}
 /* drops in, then breathes */
 .xgarland .xsway{opacity:0;transform:translateY(-24%)}
 .xgarland.is-in .xsway{opacity:1;transform:none;transition:opacity .7s ease-out,transform 1.2s cubic-bezier(.25,1.25,.4,1);
   animation:xmas-breathe 14s ease-in-out 1.3s infinite}
 @keyframes xmas-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-.xgarland .xlt{width:2.1%;margin:-1.05% 0 0 -1.05%}
+.xgl .xlt{width:2.8%;margin:-1.4% 0 0 -1.4%}
 
 .xmas__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,64px)}
 .xmas__text{max-width:560px}
