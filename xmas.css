@@ -1,21 +1,21 @@
 /* Christmas 2026: realistic fir wreaths and a garland with twinkling fairy lights, the 27 December banner (see xmas.js) */
 
 /* ---- shared: a cut-out photo that settles in, then sways a little; lights glow on its real bulbs ---- */
-.xwreath,.xgarland{position:absolute;pointer-events:none}
-.xwreath img,.xgarland img{display:block;width:100%;height:auto}
+.xwreath,.xgarland,.xsprig,.xbaubles{position:absolute;pointer-events:none}
+.xwreath img,.xgarland img,.xsprig img{display:block;width:100%;height:auto}
 .xsway{position:relative}
 /* a warm glow over each real bulb; only opacity changes, so it stays cheap */
 .xlt{position:absolute;width:5%;aspect-ratio:1;margin:-2.5% 0 0 -2.5%;border-radius:50%;opacity:0;
   background:radial-gradient(circle,rgba(255,250,225,.95) 0,rgba(255,214,128,.55) 22%,rgba(255,190,90,.18) 45%,transparent 70%)}
 .is-in .xlt{animation:xmas-twinkle var(--t) ease-in-out calc(1.2s + var(--d)) infinite}
 @keyframes xmas-twinkle{0%,100%{opacity:.2}50%{opacity:1}}
-.is-off .xlt,.is-off .xsway{animation-play-state:paused!important}
+.is-off .xlt,.is-off .xsway,.xbauble.is-off{animation-play-state:paused!important}
 
 /* wreath: comes in turning slightly, then hangs and sways like on a door */
 .xwreath .xsway{opacity:0;transform:scale(.86) rotate(-10deg);transform-origin:50% 8%}
 .xwreath.is-in .xsway{opacity:1;transform:none;transition:opacity .8s ease-out,transform 1.3s cubic-bezier(.25,1.35,.4,1);
-  animation:xmas-hang 6.5s ease-in-out 1.4s infinite alternate}
-@keyframes xmas-hang{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+  animation:xmas-hang 13s ease-in-out 1.4s infinite}
+@keyframes xmas-hang{0%,100%{transform:rotate(0)}25%{transform:rotate(1.4deg)}75%{transform:rotate(-1.4deg)}}
 
 /* wreath around the big logo in the hero; the logo keeps turning in the middle of it */
 .hero__badge .xwreath{inset:-31%;z-index:0}
@@ -79,7 +79,42 @@
   .xgarland .xlt{width:1.6%;margin:-.8% 0 0 -.8%}
 }
 @media (max-width:520px){.xmas .btn--xmas{width:100%}}
+/* ---- the sections below: fir sprigs coming in from the page edge, glass baubles on threads, a wreath in the footer ---- */
+.section:has(> .xsprig,> .xbaubles){position:relative}
+/* a sprig sits across the gap between two sections; its straight cut side stays beyond the page edge */
+.xsprig{top:0;z-index:3;width:calc(clamp(150px,19vw,270px) * var(--sw,1));transform:translateY(var(--ty,-45%))}
+.xsprig--l{left:-14px}
+.xsprig--r{right:-14px}
+.xsprig--flip{transform:translateY(var(--ty,-45%)) scaleX(-1)}
+/* comes in from its edge, then sways from the point where it "grows" */
+.xsprig .xsway{opacity:0;transform:translateX(-24%) rotate(-6deg);transform-origin:0 50%}
+.xsprig[data-flush="right"] .xsway{transform:translateX(24%) rotate(6deg);transform-origin:100% 50%}
+.xsprig.is-in .xsway{opacity:1;transform:rotate(var(--rot,0deg));transition:opacity .8s ease-out,transform 1.4s cubic-bezier(.25,1.15,.4,1);
+  animation:xmas-sprig 11s ease-in-out 1.5s infinite}
+@keyframes xmas-sprig{0%,100%{transform:rotate(var(--rot,0deg))}25%{transform:rotate(calc(var(--rot,0deg) + 1.3deg))}75%{transform:rotate(calc(var(--rot,0deg) - 1.3deg))}}
+.xsprig .xlt{width:7%;margin:-3.5% 0 0 -3.5%}
+
+/* glass baubles hanging on a thin gold thread from the top of the section */
+.xbaubles{inset:0 0 auto 0;height:0;z-index:3}
+/* --x/--len/--s come inline (desktop), --xm/--lenm/--sm for phones; the inline ones would beat a media rule, so they are copied */
+.xbauble{--X:var(--x);--L:var(--len);--S:var(--s);position:absolute;top:0;left:var(--X);width:var(--S);height:calc(var(--L) + var(--S) * 1.086);margin-left:calc(var(--S) / -2);
+  transform-origin:50% 0;opacity:0;transform:translateY(-28px)}
+.xbauble::before{content:"";position:absolute;left:50%;top:0;width:1.5px;margin-left:-.75px;height:calc(var(--L) + 3px);
+  background:linear-gradient(rgba(201,162,74,0),rgba(201,162,74,.9) 35%)}
+.xbauble img{position:absolute;left:0;bottom:0;display:block;width:100%;height:auto}
+.xbauble.is-in{opacity:1;transform:none;transition:opacity .6s ease-out,transform 1.2s cubic-bezier(.3,1.45,.5,1) var(--d);
+  animation:xmas-swing 6s ease-in-out calc(1.2s + var(--d)) infinite}
+@keyframes xmas-swing{0%,100%{transform:rotate(0)}25%{transform:rotate(2.4deg)}75%{transform:rotate(-2.4deg)}}
+@media (max-width:960px){.xbauble{--X:var(--xm);--L:var(--lenm);--S:var(--sm)}}
+
+/* wreath around the logo in the footer, like the one in the hero */
+.footer__badge{position:relative;width:140px;height:140px}
+.footer__badge:has(.xwreath){margin:30px 0 36px}
+.footer__badge .xwreath{inset:-31%;z-index:0}
+.footer__badge .footer__logo{position:relative;z-index:1}
+
 @media (prefers-reduced-motion:reduce){
-  .xwreath .xsway,.xgarland .xsway{opacity:1;transform:none}
+  .xwreath .xsway,.xgarland .xsway,.xbauble{opacity:1;transform:none}
+  .xsprig .xsway{opacity:1;transform:rotate(var(--rot,0deg))}
   .xlt{opacity:.8}
 }

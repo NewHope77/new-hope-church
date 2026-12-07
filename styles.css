@@ -45,8 +45,10 @@ a{color:inherit}
 em{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--accent)}
 
 /* ambient layer: a faint warm glow, kept quiet */
-.dawn{position:fixed;left:50%;top:var(--dawn-y,85vh);width:140vmax;height:140vmax;transform:translate(-50%,0);border-radius:50%;
-  background:radial-gradient(closest-side,var(--dawn-a),var(--dawn-b) 45%,transparent 70%);pointer-events:none;z-index:0;transition:top .2s linear}
+/* it rises with the scroll through transform, and its height lives on the glow itself:
+   a variable on the root restyled the whole page on every scroll frame */
+.dawn{position:fixed;left:50%;top:0;width:140vmax;height:140vmax;transform:translate(-50%,var(--dawn-y,85vh));border-radius:50%;
+  background:radial-gradient(closest-side,var(--dawn-a),var(--dawn-b) 45%,transparent 70%);pointer-events:none;z-index:0;transition:transform .2s linear}
 main,.footer,.nav{position:relative;z-index:2}
 main{overflow-x:clip}
 

@@ -66,11 +66,12 @@
   document.querySelectorAll('.nav__menu a').forEach(a => a.addEventListener('click', () => setOpen(false)));
 
   // scroll: nav background + rising dawn glow
+  const dawn = document.querySelector('.dawn');
   const onScroll = () => {
     const y = window.scrollY;
     nav.classList.toggle('is-scrolled', y > 40);
     const p = Math.min(y / (document.body.scrollHeight - innerHeight), 1);
-    document.documentElement.style.setProperty('--dawn-y', (85 - p * 120) + 'vh');
+    if (dawn) dawn.style.setProperty('--dawn-y', (85 - p * 120).toFixed(2) + 'vh');
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
