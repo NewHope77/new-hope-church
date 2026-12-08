@@ -34,12 +34,18 @@ main{--gh:clamp(76px,8.5vw,140px)}
 .hero:has(+ .xmas){padding-bottom:calc(48px + var(--gh) * .5)}
 .xmas{position:relative;z-index:1;isolation:isolate;color:#f4f1ea;
   background:radial-gradient(700px 620px at 78% 64%,rgba(255,196,110,.14),transparent 70%),linear-gradient(160deg,#143826,#0b2118);
-  padding:calc(var(--gh) * .5 + clamp(36px,5vw,72px)) var(--pad) clamp(64px,7vw,104px)}
+  padding:calc(var(--gh) * .5 + clamp(36px,5vw,72px)) var(--pad) calc(var(--gh) * .5 + clamp(40px,5vw,72px))}
+/* the film strip below makes room for the lower half of the bottom garland */
+.xmas + .strip{margin-top:calc(var(--gh) * .5 + 24px)}
 /* seven copies of one seamless tile, centred; main clips what runs past the screen */
 .xgarland{left:0;right:0;top:calc(var(--gh) * -.5);height:var(--gh);z-index:2}
 .xgarland .xsway{height:100%;display:flex;justify-content:center}
 .xgl{flex:none;display:block;position:relative;height:100%;margin-left:-1px}
 .xgarland .xgl img{width:auto;height:100%}
+/* the same garland closes the block at the bottom, on the seam with the next section;
+   shifted half a tile so the two edges do not mirror each other */
+.xgarland--end{top:auto;bottom:calc(var(--gh) * -.5)}
+.xgarland--end .xgl:first-child{margin-left:calc(var(--gh) * 1.64)}
 /* drops in, then breathes */
 .xgarland .xsway{opacity:0;transform:translateY(-24%)}
 .xgarland.is-in .xsway{opacity:1;transform:none;transition:opacity .7s ease-out,transform 1.2s cubic-bezier(.25,1.25,.4,1);
