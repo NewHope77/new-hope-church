@@ -252,8 +252,9 @@ main{overflow-x:clip}
 .cafe{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
 .cafe__text>p{color:var(--mute)}
 .cafe__note{font:500 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)!important;margin-top:28px}
-.cafe__media{display:grid;grid-template-columns:.42fr 1fr;gap:14px;align-items:center;max-width:680px}
-.cafe__img{padding:0;border:0;background:none;cursor:zoom-in;border-radius:24px;overflow:hidden}
+/* one portrait photo (coffee after the service), centred in its column */
+.cafe__media{display:flex;justify-content:center}
+.cafe__img{width:min(100%,280px);padding:0;border:0;background:none;cursor:zoom-in;border-radius:24px;overflow:hidden}
 .cafe__img img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .cafe__img:hover img{transform:scale(1.03)}
 /* café menu: prices are a suggested donation; each row opens payment */
@@ -400,6 +401,7 @@ main{overflow-x:clip}
   .countdown__grid div{flex-direction:row;gap:6px!important}
   .hero__badge{position:absolute;top:96px;right:var(--pad);width:110px;margin:0;opacity:.9}
   .sunday,.visit__grid,.cafe,.give{grid-template-columns:1fr}
+  .cafe__img{width:min(70%,300px)}
   .plogos{grid-template-columns:1fr}
   .plogos li+li{border-left:0;border-top:1px solid var(--line)}
   .plogo{padding:26px 0}
@@ -441,8 +443,6 @@ main{overflow-x:clip}
   .countdown__grid b{font-size:28px}
   .visit__btns .btn{width:100%}
   .visit__map{aspect-ratio:1;min-height:0}
-  .cafe__media{grid-template-columns:1fr;justify-items:center}
-  .cafe__img:first-child{order:2;width:62%}
   .masonry{display:block;columns:2;column-gap:12px}
   .masonry img{height:auto;width:100%;break-inside:avoid}
   .lightbox__nav{display:none}

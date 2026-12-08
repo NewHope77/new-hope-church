@@ -16,7 +16,7 @@ window.I18N = (() => {
       'cap.musicians': 'Музиканти', 'cap.praise': 'Прославлення', 'cap.hall': 'Зал церкви', 'cap.media': 'Медіа-команда за пультом',
       'cap.churchFamily': "Церковна сім'я", 'cap.celebrate': 'Святкування разом', 'cap.service': 'Недільне служіння',
       'cap.joy': 'Радість зустрічі', 'cap.word': 'Слово на служінні',
-      'cap.coffee': 'Кава після служіння', 'cap.cafe': "Кав'ярня New Hope",
+      'cap.coffee': 'Кава після служіння',
       'cap.homeGroup': 'Домашня група за спільною вечерею',
       'give.copied': 'Скопійовано',
     },
@@ -93,7 +93,7 @@ window.I18N = (() => {
       'cap.musicians': 'Muzycy', 'cap.praise': 'Uwielbienie', 'cap.hall': 'Sala kościoła', 'cap.media': 'Zespół mediów przy konsoli',
       'cap.churchFamily': 'Kościelna rodzina', 'cap.celebrate': 'Wspólne świętowanie', 'cap.service': 'Niedzielne nabożeństwo',
       'cap.joy': 'Radość spotkania', 'cap.word': 'Słowo na nabożeństwie',
-      'cap.coffee': 'Kawa po nabożeństwie', 'cap.cafe': 'Kawiarnia New Hope',
+      'cap.coffee': 'Kawa po nabożeństwie',
       'cap.homeGroup': 'Grupa domowa przy wspólnej kolacji',
     },
 
@@ -169,7 +169,7 @@ window.I18N = (() => {
       'cap.musicians': 'Musicians', 'cap.praise': 'Praise', 'cap.hall': 'Church hall', 'cap.media': 'Media team at the desk',
       'cap.churchFamily': 'Church family', 'cap.celebrate': 'Celebrating together', 'cap.service': 'Sunday service',
       'cap.joy': 'The joy of meeting', 'cap.word': 'Preaching at the service',
-      'cap.coffee': 'Coffee after the service', 'cap.cafe': 'New Hope Café',
+      'cap.coffee': 'Coffee after the service',
       'cap.homeGroup': 'Home group over a shared dinner',
     },
   };
