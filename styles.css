@@ -224,15 +224,30 @@ main{overflow-x:clip}
 
 /* visit */
 .visit__title{font-size:clamp(38px,5.4vw,76px)}
-/* info sits centred beside the map on desktop, stacked above it on phones */
-.visit__grid{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center}
+/* phones: info, video, map in one column; tablets: the video stands beside info + map;
+   desktop: info, video and map in one row, video and map of the same height */
+.visit__grid{--video-h:clamp(440px,calc(100svh - 120px),560px);display:grid;grid-template:"info video map" auto "info cap ." auto/minmax(0,1fr) calc(var(--video-h)*9/16) minmax(0,1.3fr);column-gap:40px;align-items:center}
+.visit__info{grid-area:info}
 .visit dl{margin:0 0 30px}
 .visit dt{font:500 12px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:22px}
 .visit dd{margin:6px 0 0;font-size:20px}
 .visit dd a{text-decoration:none;border-bottom:1px solid var(--accent)}
 .visit__btns{display:flex;flex-wrap:wrap;gap:12px}
-.visit__map{width:100%;border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;min-height:380px;max-height:560px}
+.visit__map{grid-area:map;align-self:stretch;width:100%;min-height:260px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .visit__map iframe{width:100%;height:100%;border:0;filter:var(--map-filter)}
+/* the frame takes the video's own 9:16, so the picture is never cropped
+   (and its corners stay small enough for the map credit printed in the bottom left one) */
+.visit__video{grid-area:video;position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.visit__video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--media-bg)}
+.visit__play{position:absolute;inset:0;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+.visit__play[hidden]{display:none}
+.visit__play svg{width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 8px rgba(0,0,0,.28),0 10px 30px rgba(0,0,0,.45);transition:transform .2s}
+.visit__play circle{fill:var(--glow)}
+.visit__play path{fill:#000}
+.visit__play:hover svg{transform:scale(1.06)}
+.visit__play:focus-visible{outline:0}
+.visit__play:focus-visible svg{outline:3px solid #fff;outline-offset:4px}
+.visit__cap{grid-area:cap;margin:14px 0 0;color:var(--mute);font-size:16px;line-height:1.5;text-wrap:pretty}
 
 /* footer */
 .footer{padding:80px var(--pad) 40px;border-top:1px solid var(--line);display:grid;justify-items:center;text-align:center;gap:24px}
@@ -383,6 +398,16 @@ main{overflow-x:clip}
 .no-js .reveal{opacity:1;transform:none}
 
 /* responsive */
+@media (max-width:1180px){
+  .visit__grid{grid-template:"info video" auto "map video" 1fr ". cap" auto/minmax(0,1fr) calc(var(--video-h)*9/16);column-gap:32px;--video-h:600px}
+  .visit__map{margin-top:28px;min-height:240px}
+}
+@media (max-width:720px){
+  .visit__grid{grid-template:"info" auto "video" auto "cap" auto "map" auto/minmax(0,1fr)}
+  .visit__video{width:min(68vw,260px);margin:36px auto 0}
+  .visit__cap{max-width:300px;margin-inline:auto;text-align:center}
+  .visit__map{margin-top:32px;aspect-ratio:1;min-height:0;max-height:560px}
+}
 /* menu collapses into the burger earlier than the layout does: 8 links + language + theme need room */
 @media (max-width:1340px){
   .nav__burger{display:block;z-index:2}
@@ -400,7 +425,7 @@ main{overflow-x:clip}
   .countdown{grid-column:1;grid-row:auto;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}
   .countdown__grid div{flex-direction:row;gap:6px!important}
   .hero__badge{position:absolute;top:96px;right:var(--pad);width:110px;margin:0;opacity:.9}
-  .sunday,.visit__grid,.cafe,.give{grid-template-columns:1fr}
+  .sunday,.cafe,.give{grid-template-columns:1fr}
   .cafe__img{width:min(70%,300px)}
   .plogos{grid-template-columns:1fr}
   .plogos li+li{border-left:0;border-top:1px solid var(--line)}
@@ -442,7 +467,6 @@ main{overflow-x:clip}
   .countdown__grid{gap:16px}
   .countdown__grid b{font-size:28px}
   .visit__btns .btn{width:100%}
-  .visit__map{aspect-ratio:1;min-height:0}
   .masonry{display:block;columns:2;column-gap:12px}
   .masonry img{height:auto;width:100%;break-inside:avoid}
   .lightbox__nav{display:none}

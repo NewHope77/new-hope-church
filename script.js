@@ -226,6 +226,19 @@
   // coming back from the payment page with the Back button
   window.addEventListener('pageshow', () => cafeItems.forEach(cafeReset));
 
+  // "how to find us" video: our play button over the poster, native controls once it starts
+  // (without JS the native controls are there from the beginning)
+  const routeVideo = document.querySelector('.visit__video video');
+  const routePlay = document.querySelector('.visit__play');
+  routeVideo.controls = false;
+  routePlay.hidden = false;
+  routePlay.addEventListener('click', () => {
+    routeVideo.controls = true;
+    routePlay.hidden = true;
+    routeVideo.focus({ preventScroll: true });
+    routeVideo.play().catch(() => {});
+  });
+
   // give: copy bank details to clipboard
   document.querySelectorAll('.give__copy').forEach(btn => btn.addEventListener('click', async () => {
     const text = btn.dataset.copy;
