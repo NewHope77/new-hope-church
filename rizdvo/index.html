@@ -58,6 +58,9 @@
 .rg iframe{display:block;width:100%;border:0;color-scheme:light}
 .rg__alt{margin:16px 0 0;text-align:center;font-size:15px;color:var(--mute)}
 .rg__alt a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.rg__priv{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--mute);text-wrap:pretty}
+.rg__priv b{color:var(--ink)}
+.rg__priv a{color:var(--ink);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
 @media (max-width:860px){
   .ev__in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
   .ev{--gh:clamp(70px,10vw,150px);padding-top:calc(var(--gh) + 4px);padding-bottom:34px}
@@ -121,6 +124,7 @@
   <p class="rg__lead" data-t="lead">Заповни форму, щоб ми підготували для тебе місце.</p>
   <div class="rg__frame"><iframe id="gform" title="Реєстрація на Різдвяний вечір"></iframe></div>
   <p class="rg__alt"><span data-t="alt">Форма не відкривається?</span> <a id="gform-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdXnte2FoC6VNpEbF0Huish7snPIHSsly5oPE2XG1qH5MV3mw/viewform" target="_blank" rel="noopener" data-t="open">Відкрий її в новій вкладці</a></p>
+  <p class="rg__priv" data-t="priv"><b>Про твої дані.</b> Адміністратор даних: Kościół Chrześcijański „Nowa Nadzieja” w Bielsku-Białej (New Hope Church). Ім'я, контакти, кількість гостей і вік дітей потрібні нам лише для організації Різдвяного вечора. Форма працює через Google, відповіді бачить тільки команда церкви, і ми зберігаємо їх не довше, ніж потрібно для цього. Щоб виправити або видалити свої дані, напиши на <a href="mailto:newhopebielsko@gmail.com">newhopebielsko@gmail.com</a>. Твої права описані в <a href="../zasady/?lang=uk#pryvatnist">політиці приватності</a>.</p>
 </section>
 </main>
 
@@ -148,10 +152,13 @@
   const OVER = Date.parse('2026-12-27T21:00:00+01:00');
   const T = {
     uk: { back: '← На головну', kick: 'Запрошуємо на', h1: 'Різдвяний<em>вечір</em>', month: 'грудня', day: 'неділя', cta: 'Зареєструватися', must: "Реєстрація обов'язкова,<br>місця обмежені", h2: 'Реєстрація', lead: 'Заповни форму, щоб ми підготували для тебе місце.', alt: 'Форма не відкривається?', open: 'Відкрий її в новій вкладці',
+      priv: `<b>Про твої дані.</b> Адміністратор даних: Kościół Chrześcijański „Nowa Nadzieja” w Bielsku-Białej (New Hope Church). Ім'я, контакти, кількість гостей і вік дітей потрібні нам лише для організації Різдвяного вечора. Форма працює через Google, відповіді бачить тільки команда церкви, і ми зберігаємо їх не довше, ніж потрібно для цього. Щоб виправити або видалити свої дані, напиши на <a href="mailto:newhopebielsko@gmail.com">newhopebielsko@gmail.com</a>. Твої права описані в <a href="../zasady/?lang=uk#pryvatnist">політиці приватності</a>.`,
       over: 'Різдвяний вечір уже відбувся', overLead: 'Чекаємо на тебе щонеділі о 10:00.', title: 'Різдвяний вечір 27 грудня, 17:00 — реєстрація | New Hope Church Bielsko-Biała', frame: 'Реєстрація на Різдвяний вечір', toLight: 'Світла тема', toDark: 'Темна тема' },
     pl: { back: '← Strona główna', kick: 'Zapraszamy na', h1: 'Wieczór<em>bożonarodzeniowy</em>', month: 'grudnia', day: 'niedziela', cta: 'Zarejestruj się', must: 'Rejestracja obowiązkowa,<br>liczba miejsc ograniczona', h2: 'Rejestracja', lead: 'Wypełnij formularz, abyśmy przygotowali dla Ciebie miejsce.', alt: 'Formularz się nie otwiera?', open: 'Otwórz go w nowej karcie',
+      priv: `<b>O Twoich danych.</b> Administrator danych: Kościół Chrześcijański „Nowa Nadzieja” w Bielsku-Białej (New Hope Church). Imię i nazwisko, dane kontaktowe, liczba gości i wiek dzieci są nam potrzebne wyłącznie do organizacji wieczoru bożonarodzeniowego. Formularz działa w usłudze Google, odpowiedzi widzi tylko zespół kościoła, a przechowujemy je nie dłużej, niż jest to do tego potrzebne. Aby poprawić lub usunąć swoje dane, napisz na <a href="mailto:newhopebielsko@gmail.com">newhopebielsko@gmail.com</a>. Twoje prawa opisujemy w <a href="../zasady/?lang=pl#prywatnosc">polityce prywatności</a>.`,
       over: 'Wieczór bożonarodzeniowy już się odbył', overLead: 'Czekamy na Ciebie w każdą niedzielę o 10:00.', title: 'Wieczór bożonarodzeniowy 27 grudnia, 17:00 — rejestracja | New Hope Church Bielsko-Biała', frame: 'Rejestracja na wieczór bożonarodzeniowy', toLight: 'Jasny motyw', toDark: 'Ciemny motyw' },
     en: { back: '← Home page', kick: 'You are invited to our', h1: 'Christmas<em>evening</em>', month: 'December', day: 'Sunday', cta: 'Register', must: 'Registration is required,<br>places are limited', h2: 'Registration', lead: 'Fill in the form so that we can keep a place for you.', alt: 'The form does not open?', open: 'Open it in a new tab',
+      priv: `<b>About your data.</b> Data controller: Kościół Chrześcijański „Nowa Nadzieja” w Bielsku-Białej (New Hope Church). We need your name, contact details, number of guests and children's ages only to organise the Christmas evening. The form runs on Google, only the church team sees the answers, and we keep them no longer than this requires. To correct or delete your data, write to <a href="mailto:newhopebielsko@gmail.com">newhopebielsko@gmail.com</a>. Your rights are described in our <a href="../zasady/?lang=en#privacy">privacy policy</a>.`,
       over: 'The Christmas evening has already taken place', overLead: 'Join us every Sunday at 10:00.', title: 'Christmas evening, 27 December, 17:00 — registration | New Hope Church Bielsko-Biała', frame: 'Registration for the Christmas evening', toLight: 'Light theme', toDark: 'Dark theme' },
   };
   const root = document.documentElement, $ = s => document.querySelector(s);
@@ -186,7 +193,7 @@
     $('#gform-link').href = FORM + '?hl=' + lang;
     if (over) {
       $('#rg-title').textContent = T[lang].over; $('.rg__lead').textContent = T[lang].overLead;
-      document.querySelectorAll('.rg__frame, .rg__alt, .ev__go').forEach(el => { el.style.display = 'none'; });
+      document.querySelectorAll('.rg__frame, .rg__alt, .rg__priv, .ev__go').forEach(el => { el.style.display = 'none'; });
     } else if (!sent) { loads = 0; frame.src = FORM + '?embedded=true&hl=' + lang; fit(); }
     try { localStorage.setItem('nh-lang3', lang); } catch (e) {}
     updateTheme();
