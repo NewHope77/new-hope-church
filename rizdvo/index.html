@@ -167,10 +167,10 @@
     for (let i = 0; i < H.length; i++) if (w >= H[i][0]) h = H[i][1];
     frame.style.height = (sent ? 420 : h + 190) + 'px';
   }
-  // the second load of the same address = the answer was sent: Google shows a short "thank you" page
+  // loads go in turn: the form, a short "thank you" page, the form again ("send another answer"), and so on
   frame.addEventListener('load', () => {
     if (++loads < 2) return;
-    sent = true; fit(); $('#form').scrollIntoView({ block: 'start' });
+    sent = loads % 2 === 0; fit(); $('#form').scrollIntoView({ block: 'start' });
   });
   addEventListener('resize', fit);
 
