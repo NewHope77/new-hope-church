@@ -89,6 +89,27 @@ main{--gh:clamp(76px,8.5vw,140px)}
 @media (max-width:960px){.xmas__go{justify-content:center}}
 @media (max-width:520px){.xmas .btn--xmas{width:100%}}
 
+/* ---- registration card on the first screen: people come here from the QR code on the projector ---- */
+.xreg{display:flex;align-items:center;justify-content:space-between;gap:30px;width:fit-content;margin:0 0 38px;padding:11px 11px 11px 28px;border-radius:99px;background:#b8291e;color:#f6f0e4;text-decoration:none;transition:transform .2s}
+.xreg:hover{transform:translateY(-2px)}
+.xreg__what b{display:block;font:800 19px/1.2 var(--sans)}
+.xreg__what small{display:block;margin-top:3px;font:600 15px/1.25 var(--sans);color:#f2c66d}
+.xreg__go{flex:none;display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:#f6efe2;color:#a3221a;font:800 16px/1.1 var(--sans);transition:background .2s}
+.xreg:hover .xreg__go{background:#f2c66d;color:#7d1109}
+@media (max-width:960px){
+  .hero--reg{padding-top:92px}
+  .hero--reg .xreg{min-height:84px;margin-bottom:34px}
+  .hero--reg .hero__badge:has(.xwreath){top:216px}
+}
+@media (max-width:520px){
+  .hero--reg{padding-top:80px}
+  .hero--reg .xreg{width:auto;min-height:88px;gap:10px;margin-bottom:32px;padding:12px 12px 12px 18px;border-radius:26px}
+  .hero--reg .hero__badge:has(.xwreath){top:202px}
+  .xreg__what b{font-size:17px}.xreg__what small{font-size:14px;white-space:nowrap}
+  .xreg__go{min-height:60px;padding:0 15px;font-size:15px;border-radius:17px}
+}
+@media (max-width:359px){.hero--reg .xreg{padding-left:15px;gap:8px}.xreg__what small{font-size:13px}.xreg__go{padding:0 11px;font-size:14px}}
+
 /* ---- the sections below: fir sprigs coming in from the page edge, glass baubles on threads, a wreath in the footer ---- */
 .section:has(> .xsprig,> .xbaubles){position:relative}
 /* a sprig sits across the gap between two sections; its straight cut side stays beyond the page edge */

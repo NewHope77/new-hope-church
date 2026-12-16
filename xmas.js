@@ -12,6 +12,7 @@
   // past the date → the element goes away by itself (banner after the service, decor after the season)
   const now = Date.now();
   document.querySelectorAll('[data-until]').forEach(el => { if (now > Date.parse(el.dataset.until)) el.remove(); });
+  if (!document.querySelector('.xreg')) document.querySelector('.hero--reg')?.classList.remove('hero--reg'); // no card, no room for it
 
   // a glow on every bulb, each on its own beat
   document.querySelectorAll('[data-lights]').forEach(el => {
