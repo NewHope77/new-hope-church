@@ -5,6 +5,7 @@ window.I18N = (() => {
 
   const dict = {
     uk: {
+      'xmas.heroCta': 'Чекаємо 27 грудня о 17:00', 'xmas.cdLabel': 'До Різдвяного вечора',
       'meta.title': 'New Hope Church Bielsko-Biała — Християнська церква «Нова Надія»',
       'meta.desc': 'Українська християнська церква New Hope у Бельсько-Бялій. Недільне служіння щонеділі о 10:00, молитва в середу о 17:00, домашні групи в п’ятницю о 18:00. ul. Michała Grażyńskiego 20.',
       'ui.toLight': 'Світла тема', 'ui.toDark': 'Темна тема',
@@ -55,6 +56,8 @@ window.I18N = (() => {
       'xmas.when': 'grudnia<small>niedziela, 17:00</small>',
       'xmas.lead': 'Zapraszamy na wieczór bożonarodzeniowy. Przyjdź z rodziną i przyjaciółmi. <b>Rejestracja obowiązkowa, liczba miejsc ograniczona.</b>',
       'xmas.verse': '«Narodził się wam Zbawiciel, którym jest Chrystus Pan»<small>Łukasza 2:11</small>',
+      'xmas.note': '<b>27 grudnia</b> nie będzie porannego nabożeństwa. Czekamy na ciebie o <b>17:00</b> na <a href="rizdvo/">wieczorze bożonarodzeniowym</a>.',
+      'xmas.heroCta': 'Czekamy 27 grudnia o 17:00', 'xmas.cdLabel': 'Do wieczoru bożonarodzeniowego',
       'xmas.cta': 'Zarejestruj się', 'xmas.way': 'Jak do nas trafić',
       'give.kicker': '07 — Darowizna', 'give.h2': 'Wesprzyj <em>kościół</em>',
       'give.p': 'Jeśli chcesz wesprzeć służbę New Hope, darowiznę możesz przekazać online — kartą, Apple Pay lub Google Pay, jednorazowo lub co miesiąc — a także przelewem bankowym. Dziękujemy za każdą wpłatę — pomaga kościołowi służyć ludziom w Bielsku-Białej i nie tylko.',
@@ -133,6 +136,8 @@ window.I18N = (() => {
       'xmas.when': 'December<small>Sunday, 17:00</small>',
       'xmas.lead': 'Join us for our Christmas evening. Bring your family and friends. <b>Registration is required, places are limited.</b>',
       'xmas.verse': '«Unto you is born this day a Saviour, which is Christ the Lord»<small>Luke 2:11</small>',
+      'xmas.note': 'There is no morning service on <b>27 December</b>. Join us at <b>17:00</b> for the <a href="rizdvo/">Christmas evening</a>.',
+      'xmas.heroCta': 'See you on 27 December at 17:00', 'xmas.cdLabel': 'Until the Christmas evening',
       'xmas.cta': 'Register', 'xmas.way': 'How to find us',
       'give.kicker': '07 — Give', 'give.h2': 'Support <em>the church</em>',
       'give.p': 'If you would like to support the ministry of New Hope, you can give online — by card, Apple Pay or Google Pay, once or monthly — or by bank transfer. Thank you for every gift — it helps the church serve people in Bielsko-Biała and beyond.',

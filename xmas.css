@@ -128,3 +128,8 @@ main{--gh:clamp(76px,8.5vw,140px)}
   .xsprig .xsway{opacity:1;transform:rotate(var(--rot,0deg))}
   .xlt{opacity:.8}
 }
+
+/* 27 December: no morning service (the line goes away by itself, data-until) */
+.xnote{margin:18px 0 0;padding:13px 20px;border-radius:16px;background:#b8291e;color:#f6f0e4;font-weight:500;font-size:17px;line-height:1.45;text-wrap:pretty}
+.xnote a{color:#f2c66d;font-weight:700;text-underline-offset:4px}
+.visit .xnote{width:fit-content;max-width:100%;margin:0 0 34px}

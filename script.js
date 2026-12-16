@@ -257,6 +257,10 @@
   }));
 
   // countdown to next Sunday 10:00 (Warsaw time); "live" during 10:00–12:00
+  // 27 December 2026 has only the Christmas evening at 17:00: that week the countdown, its label and the hero button say so
+  const hours = d => d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 27 ? [17, 20] : [10, 12];
+  const say = (el, key) => { if (el.dataset.i18n !== key) { el.dataset.i18n = key; el.innerHTML = I18N.t(key); } };
+  const cta = document.querySelector('.hero__actions [data-i18n="hero.cta"]');
   const out = k => document.querySelector(`[data-cd="${k}"]`);
   const grid = document.querySelector('.countdown__grid');
   const label = document.querySelector('.countdown__label');
@@ -265,10 +269,14 @@
   const tick = () => {
     const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Warsaw' }));
     const target = new Date(now);
-    target.setHours(10, 0, 0, 0);
     target.setDate(now.getDate() + ((7 - now.getDay()) % 7));
-    const isLive = now.getDay() === 0 && now.getHours() >= 10 && now.getHours() < 12;
-    if (target <= now && !isLive) target.setDate(target.getDate() + 7);
+    const [from, to] = hours(target);
+    target.setHours(from, 0, 0, 0);
+    const isLive = now.getDay() === 0 && now.getHours() >= from && now.getHours() < to;
+    if (target <= now && !isLive) { target.setDate(target.getDate() + 7); target.setHours(hours(target)[0], 0, 0, 0); }
+    const evening = hours(target)[0] === 17;
+    say(label, evening ? 'xmas.cdLabel' : 'cd.label');
+    say(cta, evening ? 'xmas.heroCta' : 'hero.cta');
     grid.hidden = label.hidden = isLive;
     live.hidden = !isLive;
     if (isLive) return;
