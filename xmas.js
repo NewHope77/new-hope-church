@@ -1,7 +1,7 @@
 // Christmas 2026 decor: realistic fir wreaths and a garland (photos cut out of their background, img/xmas/),
 // fairy lights that twinkle on top of the real bulbs, gentle sway. Below the banner: sprigs at the page edges,
 // baubles on threads, a wreath round the footer logo (sprigs and baubles: ~/claude-projects/new-hope-church/xmas/sprigs.py). To remove after the season: this file,
-// xmas.css, img/xmas/, the <section class="xmas"> block, the .xwreath in the hero and footer badges,
+// xmas.css, img/xmas/, the <section class="xmas"> and <section class="xkids"> blocks, the D/ page (children's party QR), the .xwreath in the hero and footer badges,
 // the .xsprig / .xbaubles blocks in the sections and the xmas.* keys in i18n.js.
 (() => {
   // bulb centres in % of each picture, found in the photos by ~/claude-projects/new-hope-church/xmas/export.py
@@ -12,6 +12,8 @@
   // past the date → the element goes away by itself (banner after the service, decor after the season)
   const now = Date.now();
   document.querySelectorAll('[data-until]').forEach(el => { if (now > Date.parse(el.dataset.until)) el.remove(); });
+  // not yet its time → away; its time → shown (hidden in CSS until then, so the page never flashes two cards)
+  document.querySelectorAll('[data-from]').forEach(el => { if (now < Date.parse(el.dataset.from)) el.remove(); else el.classList.add('is-on'); });
   if (!document.querySelector('.xreg')) document.querySelector('.hero--reg')?.classList.remove('hero--reg'); // no card, no room for it
 
   // a glow on every bulb, each on its own beat

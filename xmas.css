@@ -154,3 +154,42 @@ main{--gh:clamp(76px,8.5vw,140px)}
 .xnote{margin:18px 0 0;padding:13px 20px;border-radius:16px;background:#b8291e;color:#f6f0e4;font-weight:500;font-size:17px;line-height:1.45;text-wrap:pretty}
 .xnote a{color:#f2c66d;font-weight:700;text-underline-offset:4px}
 .visit .xnote{width:fit-content;max-width:100%;margin:0 0 34px}
+
+/* ---- children's party, Saturday 9 January 2027, 15:00: the red projector banner as a block (xmas/daily/cards.html ?f=kids) ----
+   the ChatGPT snow scene sits at the bottom (16:9, empty red on its left), live text on the left; on phones the text first, then the right part of the scene */
+.xreg[data-from]:not(.is-on){display:none}
+.hero:has(+ .xkids){padding-bottom:calc(48px + var(--gh) * .5)}
+.xkids{--kx:min(var(--pad),7vw);position:relative;isolation:isolate;background:#b8291e;color:#f6f0e4;min-height:56.25vw;
+  padding:calc(var(--gh) * .5 + 5.4vw) var(--kx) 9.6vw}
+.xkids .xgarland{z-index:3}
+.xmas + .xkids .xgarland{display:none}              /* the Christmas block's bottom garland already hangs on this seam */
+.xkids__scene{display:block;position:absolute;left:0;right:0;bottom:0;z-index:0}
+.xkids__scene img{display:block;width:100%;height:auto}
+.xkids__text{position:relative;z-index:1;max-width:calc(40vw - var(--kx))}
+.xkids__kick{display:flex;align-items:center;gap:.6em;margin:0 0 clamp(12px,1.4vw,26px);font:600 clamp(12px,1.05vw,20px)/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#f2c66d}
+.xkids__kick svg{flex:none;width:2.5em;height:1.2em;fill:none;stroke:currentColor;stroke-width:13;stroke-linecap:round}
+.xkids__title{margin:0 0 clamp(18px,2.1vw,40px);font:800 clamp(36px,4.6vw,96px)/1 var(--display);letter-spacing:-.035em;color:#f6f0e4}
+.xkids__title em{display:block;font:italic 500 1.3em/.86 var(--serif);letter-spacing:-.01em;color:#f2c66d}
+.xkids__when{margin:0 0 clamp(16px,1.8vw,32px)}
+.xkids__when time{display:inline-flex;align-items:stretch;gap:clamp(16px,1.9vw,38px)}
+.xkids__when span{display:grid;align-content:center}
+.xkids__when i{width:3px;background:#f2c66d}
+.xkids__when b{font:800 clamp(44px,5vw,104px)/.95 var(--display);letter-spacing:-.04em;color:#f6f0e4}
+.xkids__when small{margin-top:6px;font:600 clamp(14px,1.6vw,33px)/1.3 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f2c66d}
+.xkids__lead{margin:0 0 10px;max-width:34em;font-size:clamp(15px,1.1vw,19px);line-height:1.5;color:rgba(246,240,228,.9);text-wrap:pretty}
+.xkids__must{margin:0 0 clamp(18px,1.7vw,30px);max-width:34em;font-weight:700;font-size:clamp(15px,1.1vw,19px);line-height:1.45;color:#f2c66d;text-wrap:pretty}
+.xkids__go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:0}
+.xkids .xkids__btn{background:#f6efe2;color:#a3221a}
+.xkids .xkids__btn:hover{background:#f2c66d;color:#7d1109}
+.xkids__way{color:#f6f0e4;font-weight:600;text-underline-offset:5px;text-decoration-color:rgba(246,240,228,.45)}
+.xkids__way:hover{color:#f2c66d;text-decoration-color:currentColor}
+@media (max-width:960px){
+  .xkids{min-height:0;padding:calc(var(--gh) * .5 + 40px) var(--pad) 0;text-align:center}
+  .xkids__text{max-width:600px;margin:0 auto}
+  .xkids__kick,.xkids__go{justify-content:center}
+  .xkids__lead,.xkids__must{margin-left:auto;margin-right:auto}
+  .xkids__scene{position:relative;margin:26px calc(var(--pad) * -1) 0}
+}
+@media (max-width:520px){.xkids .xkids__btn{width:100%}}
+/* the children's card has a longer name: on phones it may take two lines */
+@media (max-width:520px){.xreg--kids .xreg__what b{line-height:1.15}}
